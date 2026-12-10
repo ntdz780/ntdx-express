@@ -1,340 +1,214 @@
 <!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#16834a">
-  <title>NTDX EXPRESS — Admin</title>
-  <style>
-    :root {
-      --green:#16834a; --green-dark:#11683b; --green-soft:#eaf6ef;
-      --ink:#17231c; --muted:#718078; --line:#e5ece7; --bg:#f5f8f6;
-    }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
-    button,input,select { font:inherit; }
-    .hidden { display:none !important; }
-
-    .login { min-height:100vh; display:grid; place-items:center; padding:18px; }
-    .card { width:min(920px,100%); display:grid; grid-template-columns:1fr 1fr; background:#fff; border:1px solid var(--line); border-radius:24px; overflow:hidden; box-shadow:0 18px 60px #183e2710; }
-    .intro { padding:42px; background:linear-gradient(145deg,#1b9656,#11683b); color:#fff; display:flex; flex-direction:column; justify-content:space-between; min-height:500px; }
-    .brand,.topbrand { display:flex; align-items:center; gap:10px; font-weight:850; }
-    .mark { width:40px; height:40px; border-radius:13px; background:#fff; color:var(--green); display:grid; place-items:center; }
-    .intro h1 { font-size:40px; line-height:1.08; margin:50px 0 12px; }
-    .intro p { line-height:1.7; color:#ffffffd9; }
-    .intro small { color:#ffffffa8; }
-    .formbox { padding:42px; display:flex; flex-direction:column; justify-content:center; }
-    .eyebrow { font-size:12px; font-weight:850; letter-spacing:1.3px; color:var(--green); }
-    h2 { font-size:29px; margin:9px 0; }
-    .muted { color:var(--muted); line-height:1.6; }
-    label { display:block; font-size:13px; font-weight:700; margin:17px 0 8px; }
-    input,select { width:100%; height:48px; border:1px solid var(--line); border-radius:11px; padding:0 13px; background:#fff; }
-    input:focus,select:focus { outline:2px solid #16834a30; border-color:var(--green); }
-    .primary { border:0; border-radius:11px; background:var(--green); color:#fff; font-weight:750; padding:14px; cursor:pointer; }
-    .primary:hover { background:var(--green-dark); }
-    .primary:disabled { opacity:.6; cursor:wait; }
-    .msg { display:none; margin-top:14px; padding:12px; border-radius:10px; font-size:13px; line-height:1.5; }
-    .msg.show { display:block; }
-    .error { background:#fff1f0; color:#b42318; }
-    .info { background:var(--green-soft); color:#245b3d; }
-    .hint { font-size:12px; color:var(--muted); line-height:1.6; margin-top:20px; }
-
-    .top { height:66px; background:#fff; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; padding:0 4%; position:sticky; top:0; z-index:5; }
-    .topbrand .mark { background:var(--green); color:#fff; }
-    .topright { display:flex; align-items:center; gap:12px; }
-    .pill { background:var(--green-soft); color:var(--green-dark); padding:8px 12px; border-radius:30px; font-size:12px; font-weight:750; }
-    .logout,.refresh { border:1px solid var(--line); background:#fff; border-radius:10px; padding:9px 12px; font-weight:700; cursor:pointer; }
-    .layout { display:grid; grid-template-columns:220px 1fr; max-width:1400px; margin:auto; min-height:calc(100vh - 66px); }
-    aside { background:#fff; border-right:1px solid var(--line); padding:24px 14px; }
-    .side-label { font-size:10px; letter-spacing:1.2px; color:#9aa69f; font-weight:800; padding:0 10px 12px; }
-    .nav { display:block; width:100%; padding:12px; text-align:left; border:0; border-radius:10px; background:transparent; color:#617067; font-weight:650; margin:3px 0; cursor:pointer; }
-    .nav.active,.nav:hover { background:var(--green-soft); color:var(--green-dark); }
-    main { padding:30px clamp(16px,4vw,38px) 50px; min-width:0; }
-    .head { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; margin-bottom:22px; }
-    .head h1 { margin:0 0 5px; font-size:27px; }
-    .head p { margin:0; color:var(--muted); font-size:14px; }
-    .stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
-    .stat,.panel { background:#fff; border:1px solid var(--line); border-radius:15px; }
-    .stat { padding:17px; }
-    .statlabel { font-size:12px; color:var(--muted); font-weight:700; }
-    .value { font-size:29px; font-weight:850; margin-top:12px; }
-    .note { font-size:11px; color:var(--muted); margin-top:3px; }
-    .panel { margin-top:20px; overflow:hidden; }
-    .panelhead { display:flex; justify-content:space-between; gap:10px; padding:17px 19px; border-bottom:1px solid var(--line); }
-    .panelhead h3 { margin:0; font-size:16px; }
-    .panelhead span { font-size:12px; color:var(--muted); }
-    .tablewrap { overflow-x:auto; }
-    table { width:100%; border-collapse:collapse; min-width:480px; }
-    th,td { text-align:left; padding:14px 19px; border-bottom:1px solid #edf1ee; font-size:13px; }
-    th { font-size:11px; color:#819087; background:#fbfcfb; }
-    .empty { text-align:center; color:var(--muted); padding:25px; }
-    .status { display:inline-block; padding:5px 9px; border-radius:20px; font-size:11px; font-weight:800; }
-    .on { background:#e9f7ef; color:#16834a; }
-    .off { background:#fff1f0; color:#b42318; }
-    .notice { margin-top:18px; padding:15px; border:1px dashed #cbd8cf; border-radius:12px; color:#607067; font-size:13px; line-height:1.6; background:#fff; }
-    .mobile { display:none; }
-
-    @media(max-width:740px) {
-      .card { grid-template-columns:1fr; }
-      .intro { min-height:300px; padding:25px; }
-      .intro h1 { font-size:32px; margin:28px 0 8px; }
-      .formbox { padding:30px 24px; }
-      .layout { display:block; }
-      aside { display:none; }
-      main { padding-top:22px; }
-      .stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-      .stat { padding:13px; }
-      .value { font-size:25px; }
-      .pill { display:none; }
-      .mobile { display:flex; gap:6px; overflow:auto; padding:9px; background:#fff; border-bottom:1px solid var(--line); }
-      .mobile .nav { white-space:nowrap; width:auto; margin:0; padding:9px 11px; font-size:12px; }
-      .head h1 { font-size:24px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#16834a">
+<title>NTDX EXPRESS</title>
+<style>
+:root{--g:#16834a;--gd:#11683b;--gs:#eaf6ef;--ink:#17231c;--muted:#718078;--line:#e5ece7;--bg:#f5f8f6;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.login{min-height:100vh;display:grid;place-items:center;padding:18px}.card{width:min(920px,100%);display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 18px 60px #183e2710}.intro{padding:42px;background:linear-gradient(145deg,#1b9656,#11683b);color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:500px}.brand,.topbrand{display:flex;align-items:center;gap:10px;font-weight:850}.mark{width:40px;height:40px;border-radius:13px;background:#fff;color:var(--g);display:grid;place-items:center;font-weight:900}.intro h1{font-size:40px;line-height:1.08;margin:50px 0 12px}.intro p{line-height:1.7;color:#ffffffd9}.intro small{color:#ffffffa8}.formbox{padding:42px;display:flex;flex-direction:column;justify-content:center}.eyebrow{font-size:12px;font-weight:850;letter-spacing:1.3px;color:var(--g)}h2{font-size:29px;margin:9px 0}.muted{color:var(--muted);line-height:1.6}label{display:block;font-size:13px;font-weight:700;margin:17px 0 8px}input,select{width:100%;height:48px;border:1px solid var(--line);border-radius:11px;padding:0 13px;background:#fff}input:focus,select:focus{outline:2px solid #16834a30;border-color:var(--g)}.primary{border:0;border-radius:11px;background:var(--g);color:#fff;font-weight:750;padding:14px}.primary:hover{background:var(--gd)}.primary:disabled{opacity:.6;cursor:wait}.msg{display:none;margin-top:14px;padding:12px;border-radius:10px;font-size:13px;line-height:1.5}.msg.show{display:block}.error{background:#fff1f0;color:var(--red)}.info{background:var(--gs);color:#245b3d}.hint{font-size:12px;color:var(--muted);line-height:1.6;margin-top:20px}
+.top{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4%;position:sticky;top:0;z-index:5}.topbrand .mark{background:var(--g);color:#fff}.topright{display:flex;align-items:center;gap:12px}.pill{background:var(--gs);color:var(--gd);padding:8px 12px;border-radius:30px;font-size:12px;font-weight:750}.logout,.refresh,.secondary{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-weight:700}.layout{display:grid;grid-template-columns:220px 1fr;max-width:1400px;margin:auto;min-height:calc(100vh - 66px)}aside{background:#fff;border-right:1px solid var(--line);padding:24px 14px}.side-label{font-size:10px;letter-spacing:1.2px;color:#9aa69f;font-weight:800;padding:0 10px 12px}.nav{display:block;width:100%;padding:12px;text-align:left;border:0;border-radius:10px;background:transparent;color:#617067;font-weight:650;margin:3px 0}.nav.active,.nav:hover{background:var(--gs);color:var(--gd)}main{padding:30px clamp(16px,4vw,38px) 50px;min-width:0}.head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:22px}.head h1{margin:0 0 5px;font-size:27px}.head p{margin:0;color:var(--muted);font-size:14px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:15px}.stat{padding:17px}.statlabel{font-size:12px;color:var(--muted);font-weight:700}.value{font-size:29px;font-weight:850;margin-top:12px}.note{font-size:11px;color:var(--muted);margin-top:3px}.panel{margin-top:20px;overflow:hidden}.panelhead{display:flex;justify-content:space-between;gap:10px;padding:17px 19px;border-bottom:1px solid var(--line)}.panelhead h3{margin:0;font-size:16px}.panelhead span{font-size:12px;color:var(--muted)}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:480px}th,td{text-align:left;padding:14px 19px;border-bottom:1px solid #edf1ee;font-size:13px}th{font-size:11px;color:#819087;background:#fbfcfb}.empty{text-align:center;color:var(--muted);padding:25px}.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800}.on{background:#e9f7ef;color:#16834a}.off{background:#fff1f0;color:#b42318}.notice{margin-top:18px;padding:15px;border:1px dashed #cbd8cf;border-radius:12px;color:#607067;font-size:13px;line-height:1.6;background:#fff}.welcome{background:linear-gradient(120deg,#eaf6ef,#fff);border:1px solid #d9ecdf;border-radius:16px;padding:22px;margin-bottom:18px}.welcome h2{margin:0 0 5px}.welcome p{margin:0;color:var(--muted);font-size:14px}.name-tools{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:16px}.name-tools input{max-width:280px;height:42px}.name-tools button{padding:10px 13px}.name-msg{font-size:12px;margin-top:9px;color:var(--muted)}.mobile{display:none}.tag{font-size:11px;color:var(--gd);background:var(--gs);border-radius:20px;padding:5px 9px;font-weight:800}
+@media(max-width:740px){.card{grid-template-columns:1fr}.intro{min-height:300px;padding:25px}.intro h1{font-size:32px;margin:28px 0 8px}.formbox{padding:30px 24px}.layout{display:block}aside{display:none}main{padding-top:22px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{padding:13px}.value{font-size:25px}.pill{display:none}.mobile{display:flex;gap:6px;overflow:auto;padding:9px;background:#fff;border-bottom:1px solid var(--line)}.mobile .nav{white-space:nowrap;width:auto;margin:0;padding:9px 11px;font-size:12px}.head h1{font-size:24px}}
+</style>
 </head>
 <body>
-  <section id="loginView" class="login">
-    <div class="card">
-      <div class="intro">
-        <div class="brand"><span class="mark">N</span> NTDX EXPRESS</div>
-        <div>
-          <h1>Giao hàng<br>đơn giản hơn.</h1>
-          <p>Nền tảng quản lý vận chuyển và theo dõi đơn hàng tập trung dành cho đội ngũ NTDX EXPRESS.</p>
-        </div>
-        <small>© 2026 NTDX EXPRESS · Delivery management</small>
-      </div>
-      <div class="formbox">
-        <div class="eyebrow">WELCOME BACK</div>
-        <h2>Đăng nhập</h2>
-        <p class="muted">Đăng nhập bằng tài khoản được cấp để tiếp tục.</p>
-        <form id="loginForm">
-          <label for="role">Loại tài khoản</label>
-          <select id="role">
-            <option value="admin">Quản trị viên</option>
-            <option value="shipper">Shipper</option>
-          </select>
-          <label for="email">Email</label>
-          <input id="email" type="email" autocomplete="username" required placeholder="name@example.com">
-          <label for="password">Mật khẩu</label>
-          <input id="password" type="password" autocomplete="current-password" required placeholder="Nhập mật khẩu">
-          <button id="loginBtn" class="primary" style="width:100%;margin-top:23px" type="submit">Đăng nhập</button>
-          <div id="loginMsg" class="msg" role="status" aria-live="polite"></div>
-        </form>
-        <p class="hint">Không chia sẻ mật khẩu hoặc token. Tài khoản yêu cầu đổi mật khẩu cần hoàn tất luồng đổi mật khẩu trước khi sử dụng.</p>
-      </div>
+<section id="loginView" class="login">
+  <div class="card">
+    <div class="intro">
+      <div class="brand"><span class="mark">N</span> NTDX EXPRESS</div>
+      <div><h1>Giao hàng<br>đơn giản hơn.</h1><p>Nền tảng quản lý vận chuyển và theo dõi đơn hàng tập trung dành cho đội ngũ NTDX EXPRESS.</p></div>
+      <small>© 2026 NTDX EXPRESS · Delivery management</small>
     </div>
-  </section>
-
-  <section id="appView" class="hidden">
-    <header class="top">
-      <div class="topbrand"><span class="mark">N</span> NTDX EXPRESS</div>
-      <div class="topright"><span id="userName" class="pill">ADMIN</span><button id="logout" class="logout">Đăng xuất</button></div>
-    </header>
-    <nav class="mobile">
-      <button class="nav active" type="button">▦ Tổng quan</button>
-      <button class="nav" id="mobileShippers" type="button">♧ Shipper</button>
-      <button class="nav" type="button">▤ Đơn hàng</button>
-    </nav>
-    <div class="layout">
-      <aside>
-        <div class="side-label">MENU QUẢN TRỊ</div>
-        <button class="nav active" type="button">▦ Tổng quan</button>
-        <button class="nav" id="shipperNav" type="button">♧ Quản lý shipper</button>
-        <button class="nav" type="button">▤ Quản lý đơn hàng</button>
-        <button class="nav" type="button">◷ Lịch sử giao hàng</button>
-      </aside>
-      <main>
-        <div class="head">
-          <div><h1>Tổng quan</h1><p>Chào mừng trở lại hệ thống quản trị NTDX EXPRESS.</p></div>
-          <button id="refresh" class="refresh" type="button">↻ Làm mới</button>
-        </div>
-        <div class="stats">
-          <article class="stat"><div class="statlabel">TỔNG ĐƠN HÀNG</div><div class="value">—</div><div class="note">Chưa kết nối dữ liệu đơn hàng</div></article>
-          <article class="stat"><div class="statlabel">SHIPPER</div><div id="shipperCount" class="value">—</div><div class="note">Tài khoản trong hệ thống</div></article>
-          <article class="stat"><div class="statlabel">ĐANG GIAO</div><div class="value">—</div><div class="note">Chưa kết nối dữ liệu đơn hàng</div></article>
-          <article class="stat"><div class="statlabel">HOÀN THÀNH</div><div class="value">—</div><div class="note">Chưa kết nối dữ liệu đơn hàng</div></article>
-        </div>
-        <section class="panel" id="shipperPanel">
-          <div class="panelhead"><h3>Danh sách shipper</h3><span id="shipperCaption">Đang tải…</span></div>
-          <div class="tablewrap">
-            <table>
-              <thead><tr><th>HỌ TÊN</th><th>SỐ ĐIỆN THOẠI</th><th>TRẠNG THÁI</th></tr></thead>
-              <tbody id="shipperRows"><tr><td colspan="3" class="empty">Đang tải danh sách…</td></tr></tbody>
-            </table>
-          </div>
-        </section>
-        <div id="notice" class="notice"><b>Lưu ý:</b> Thống kê đơn hàng sẽ được kết nối sau khi xác định cấu trúc bảng đơn hàng. Danh sách shipper được lấy trực tiếp từ Supabase.</div>
-      </main>
+    <div class="formbox">
+      <div class="eyebrow">WELCOME BACK</div><h2>Đăng nhập</h2>
+      <p class="muted">Đăng nhập bằng tài khoản được cấp để tiếp tục.</p>
+      <form id="loginForm">
+        <label for="role">Loại tài khoản</label>
+        <select id="role"><option value="admin">Quản trị viên</option><option value="shipper">Shipper</option></select>
+        <label for="email">Email</label><input id="email" type="email" autocomplete="username" required placeholder="name@example.com">
+        <label for="password">Mật khẩu</label><input id="password" type="password" autocomplete="current-password" required placeholder="Nhập mật khẩu">
+        <button id="loginBtn" class="primary" style="width:100%;margin-top:23px" type="submit">Đăng nhập</button>
+        <div id="loginMsg" class="msg" role="status" aria-live="polite"></div>
+      </form>
+      <p class="hint">Không chia sẻ mật khẩu hoặc token. Nếu tài khoản yêu cầu đổi mật khẩu, hệ thống sẽ hướng dẫn đổi trước khi tiếp tục.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    const SUPABASE_URL = "https://zgkheomgppencxxndbyp.supabase.co";
-    // Publishable key is intended for browser use. Never put a service_role/secret key here.
-    const SUPABASE_ANON_KEY = "sb_publishable_MsruTTdEFp9IkgT4WJ9_YQ_pxHcyQc6";
+<section id="appView" class="hidden">
+  <header class="top">
+    <div class="topbrand"><span class="mark">N</span> NTDX EXPRESS</div>
+    <div class="topright"><span id="userPill" class="pill">TÀI KHOẢN</span><button id="logoutBtn" class="logout" type="button">Đăng xuất</button></div>
+  </header>
+  <nav class="mobile" id="mobileNav"></nav>
+  <div class="layout">
+    <aside><div class="side-label" id="sideLabel">MENU</div><div id="sideNav"></div></aside>
+    <main id="mainContent"></main>
+  </div>
+</section>
 
-    // The Supabase function is displayed as "shipper-login" in the dashboard,
-    // but its deployed endpoint slug is "bright-worker" (from the Function URL).
-    const SHIPPER_LOGIN_URL = `${SUPABASE_URL}/functions/v1/bright-worker`;
-    const LIST_SHIPPER_URL = `${SUPABASE_URL}/functions/v1/List-shipper`;
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://zgkheomgppencxxndbyp.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_MsruTTdEFp9IkgT4WJ9_YQ_pxHcyQc6";
+const SHIPPER_LOGIN_URL = `${SUPABASE_URL}/functions/v1/bright-worker`;
+const LIST_SHIPPER_URL = `${SUPABASE_URL}/functions/v1/List-shipper`;
+const CHANGE_PASSWORD_URL = `${SUPABASE_URL}/functions/v1/shipper-change-password`;
+// Sau khi deploy function đổi tên, thay slug bên dưới bằng đúng Function URL trong Supabase.
+const UPDATE_SHIPPER_NAME_URL = `${SUPABASE_URL}/functions/v1/shipper-update-name`;
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const $ = id => document.getElementById(id);
+let currentProfile = null;
 
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    const $ = id => document.getElementById(id);
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function showMessage(el, text, type="info") {
+  el.textContent = text;
+  el.className = `msg show ${type}`;
+}
+function showApp(name, role) {
+  $("loginView").classList.add("hidden");
+  $("appView").classList.remove("hidden");
+  $("userPill").textContent = role === "admin" ? `ADMIN · ${name}` : `SHIPPER · ${name}`;
+}
+function showLogin() {
+  $("appView").classList.add("hidden");
+  $("loginView").classList.remove("hidden");
+}
+function renderNav(items) {
+  $("sideNav").innerHTML = items.map((item,i)=>`<button class="nav ${i===0?"active":""}" data-page="${item.id}" type="button">${item.label}</button>`).join("");
+  $("mobileNav").innerHTML = items.map((item,i)=>`<button class="nav ${i===0?"active":""}" data-page="${item.id}" type="button">${item.label}</button>`).join("");
+  document.querySelectorAll("[data-page]").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===btn.dataset.page));
+    if (currentProfile?.role === "admin") renderAdminPage(btn.dataset.page);
+    else renderShipperPage(btn.dataset.page);
+  }));
+}
+async function loadShippers() {
+  $("shipperRows").innerHTML = '<tr><td colspan="3" class="empty">Đang tải…</td></tr>';
+  try {
+    const {data:{session}} = await sb.auth.getSession();
+    if (!session?.access_token) throw new Error("Phiên đăng nhập hết hạn.");
+    const response = await fetch(LIST_SHIPPER_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":`Bearer ${session.access_token}`},
+      body:"{}"
+    });
+    const raw = await response.text();
+    let result; try { result=JSON.parse(raw); } catch { throw new Error(`List-shipper trả về HTTP ${response.status}: ${raw.slice(0,160)}`); }
+    if (!response.ok || !result.success) throw new Error(result.message || "Không tải được danh sách shipper.");
+    const rows = Array.isArray(result.shippers) ? result.shippers : [];
+    $("shipperCount").textContent = result.total ?? rows.length;
+    $("shipperCaption").textContent = `${result.total ?? rows.length} tài khoản`;
+    $("shipperRows").innerHTML = rows.length ? rows.map(s=>`<tr><td><b>${escapeHtml(s.full_name||"Chưa có tên")}</b></td><td>${escapeHtml(s.phone||"—")}</td><td><span class="status ${s.is_active?"on":"off"}">${s.is_active?"Đang hoạt động":"Đã khóa"}</span></td></tr>`).join("") : '<tr><td colspan="3" class="empty">Chưa có shipper nào.</td></tr>';
+    $("adminNotice").textContent = "Danh sách shipper được tải trực tiếp từ Edge Function List-shipper.";
+  } catch (e) {
+    $("shipperCount").textContent = "!";
+    $("shipperCaption").textContent = "Không tải được";
+    $("shipperRows").innerHTML = `<tr><td colspan="3" class="empty">${escapeHtml(e.message)}</td></tr>`;
+    $("adminNotice").textContent = "Không tải được dữ liệu shipper. Kiểm tra quyền Admin và Edge Function List-shipper.";
+  }
+}
+function renderAdminPage(page="overview") {
+  if (page === "shippers") {
+    $("mainContent").innerHTML = `<div class="head"><div><h1>Quản lý shipper</h1><p>Danh sách tài khoản giao hàng trong hệ thống.</p></div><button class="refresh" id="adminRefresh">↻ Làm mới</button></div><section class="panel"><div class="panelhead"><h3>Danh sách shipper</h3><span id="shipperCaption">Đang tải…</span></div><div class="tablewrap"><table><thead><tr><th>HỌ TÊN</th><th>SỐ ĐIỆN THOẠI</th><th>TRẠNG THÁI</th></tr></thead><tbody id="shipperRows"><tr><td colspan="3" class="empty">Đang tải…</td></tr></tbody></table></div></section><div class="notice" id="adminNotice">Đang tải dữ liệu…</div>`;
+    $("adminRefresh").addEventListener("click",loadShippers); loadShippers(); return;
+  }
+  if (page !== "overview") {
+    $("mainContent").innerHTML = `<div class="head"><div><h1>${page==="orders"?"Quản lý đơn hàng":"Lịch sử giao hàng"}</h1><p>Khu vực này sẽ được kết nối sau khi hoàn thiện cấu trúc dữ liệu đơn hàng.</p></div></div><div class="notice">Chưa có API đơn hàng được kết nối. Chưa hiển thị số liệu giả.</div>`; return;
+  }
+  $("mainContent").innerHTML = `<div class="head"><div><h1>Tổng quan</h1><p>Chào mừng trở lại hệ thống quản trị NTDX EXPRESS.</p></div><button class="refresh" id="adminRefresh">↻ Làm mới</button></div><div class="stats"><article class="stat"><div class="statlabel">TỔNG ĐƠN HÀNG</div><div class="value">—</div><div class="note">Chưa kết nối dữ liệu đơn hàng</div></article><article class="stat"><div class="statlabel">SHIPPER</div><div class="value" id="shipperCount">—</div><div class="note">Tài khoản trong hệ thống</div></article><article class="stat"><div class="statlabel">ĐANG GIAO</div><div class="value">—</div><div class="note">Chưa kết nối dữ liệu đơn hàng</div></article><article class="stat"><div class="statlabel">HOÀN THÀNH</div><div class="value">—</div><div class="note">Chưa kết nối dữ liệu đơn hàng</div></article></div><section class="panel"><div class="panelhead"><h3>Danh sách shipper</h3><span id="shipperCaption">Đang tải…</span></div><div class="tablewrap"><table><thead><tr><th>HỌ TÊN</th><th>SỐ ĐIỆN THOẠI</th><th>TRẠNG THÁI</th></tr></thead><tbody id="shipperRows"><tr><td colspan="3" class="empty">Đang tải…</td></tr></tbody></table></div></section><div class="notice" id="adminNotice">Đang tải dữ liệu…</div>`;
+  $("adminRefresh").addEventListener("click",loadShippers); loadShippers();
+}
+function renderShipperPage(page="overview") {
+  const name = escapeHtml(currentProfile?.full_name || "Shipper");
+  if (page === "orders") {
+    $("mainContent").innerHTML = `<div class="head"><div><h1>Đơn hàng của tôi</h1><p>Các đơn được phân công cho tài khoản ${name}.</p></div><button class="refresh" id="shipperRefresh">↻ Làm mới</button></div><section class="panel"><div class="empty"><div style="font-size:34px">📦</div><b>Chưa kết nối API đơn hàng</b><p>Phần này sẽ hiển thị đơn được phân công sau khi xác định bảng orders và API tương ứng.</p></div></section>`; return;
+  }
+  if (page === "history") {
+    $("mainContent").innerHTML = `<div class="head"><div><h1>Lịch sử giao hàng</h1><p>Các đơn đã hoàn tất của bạn.</p></div></div><div class="notice">Lịch sử sẽ hiển thị sau khi kết nối dữ liệu đơn hàng.</div>`; return;
+  }
+  $("mainContent").innerHTML = `<div class="head"><div><h1>Bảng điều khiển</h1><p>Khu vực làm việc dành cho nhân viên giao hàng.</p></div><span class="tag">SHIPPER</span></div><section class="welcome"><h2 id="shipperGreeting">Xin chào, ${name}!</h2><p>Tên hoạt động hiển thị với đội ngũ NTDX EXPRESS.</p><div class="name-tools"><input id="activityNameInput" maxlength="40" value="${name}" aria-label="Tên hoạt động mới" placeholder="Nhập tên hoạt động"><button id="saveActivityName" class="primary" type="button">Lưu tên</button></div><div id="nameMessage" class="name-msg" aria-live="polite">Tên này sẽ hiển thị trên Dashboard và trong hệ thống khi được cập nhật.</div></section><div class="stats"><article class="stat"><div class="statlabel">ĐƠN ĐƯỢC GIAO</div><div class="value">—</div><div class="note">Chưa kết nối dữ liệu phân công</div></article><article class="stat"><div class="statlabel">ĐANG GIAO</div><div class="value">—</div><div class="note">Chưa kết nối dữ liệu trạng thái</div></article><article class="stat"><div class="statlabel">ĐÃ HOÀN THÀNH</div><div class="value">—</div><div class="note">Chưa kết nối dữ liệu trạng thái</div></article><article class="stat"><div class="statlabel">TÀI KHOẢN</div><div class="value" style="font-size:20px">Hoạt động</div><div class="note">Đã xác thực</div></article></div><section class="panel"><div class="panelhead"><h3>Đơn hàng gần đây</h3><span>Chưa có dữ liệu API</span></div><div class="empty"><div style="font-size:34px">📦</div><b>Chưa có dữ liệu đơn hàng</b><p>Đơn được Admin phân công sẽ xuất hiện tại đây khi mình kết nối API đơn hàng.</p></div></section><div class="notice">Phiên đăng nhập được quản lý bởi Supabase Auth SDK. Khi đăng xuất, phiên trên thiết bị này sẽ được kết thúc.</div>`;
+  $("saveActivityName").addEventListener("click", saveShipperActivityName);
+}
+async function saveShipperActivityName() {
+  const input = $("activityNameInput");
+  const button = $("saveActivityName");
+  const message = $("nameMessage");
+  const newName = input.value.trim();
 
-    function showMsg(element, text, type = "info") {
-      element.textContent = text;
-      element.className = `msg show ${type}`;
-    }
+  if (newName.length < 2 || newName.length > 40) {
+    message.textContent = "Tên hoạt động phải có từ 2 đến 40 ký tự.";
+    message.style.color = "#b42318";
+    return;
+  }
+  if (!currentProfile?.id || currentProfile.role !== "shipper") {
+    message.textContent = "Không xác định được tài khoản Shipper hiện tại.";
+    message.style.color = "#b42318";
+    return;
+  }
+  if (UPDATE_SHIPPER_NAME_URL.includes("REPLACE_WITH_UPDATE_NAME_FUNCTION_SLUG")) {
+    message.textContent = "Chưa cấu hình URL của Edge Function đổi tên. Hãy cập nhật URL sau khi deploy function.";
+    message.style.color = "#b42318";
+    return;
+  }
 
-    function escapeHtml(value) {
-      return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
-      }[char]));
-    }
+  button.disabled = true;
+  button.textContent = "Đang lưu…";
+  message.textContent = "Đang cập nhật tên hoạt động…";
+  message.style.color = "var(--muted)";
 
-    async function loadShippers() {
-      $("shipperRows").innerHTML = '<tr><td colspan="3" class="empty">Đang tải…</td></tr>';
-      $("shipperCaption").textContent = "Đang tải dữ liệu…";
+  try {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session?.access_token) throw new Error("Phiên đăng nhập hết hạn. Hãy đăng nhập lại.");
 
-      try {
-        const { data: { session } } = await sb.auth.getSession();
-        if (!session?.access_token) {
-          throw new Error("Phiên Admin hết hạn. Hãy đăng nhập lại.");
-        }
-
-        const response = await fetch(LIST_SHIPPER_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "apikey": SUPABASE_ANON_KEY,
-            "Authorization": `Bearer ${session.access_token}`
-          },
-          body: JSON.stringify({})
-        });
-
-        const result = await response.json();
-        if (!response.ok || !result.success) {
-          throw new Error(result.message || "Không tải được danh sách shipper.");
-        }
-
-        const shippers = Array.isArray(result.shippers) ? result.shippers : [];
-        $("shipperCount").textContent = result.total ?? shippers.length;
-        $("shipperCaption").textContent = `${result.total ?? shippers.length} tài khoản`;
-
-        $("shipperRows").innerHTML = shippers.length
-          ? shippers.map(shipper => `
-              <tr>
-                <td><b>${escapeHtml(shipper.full_name || "Chưa có tên")}</b></td>
-                <td>${escapeHtml(shipper.phone || "—")}</td>
-                <td><span class="status ${shipper.is_active ? "on" : "off"}">${shipper.is_active ? "Đang hoạt động" : "Đã khóa"}</span></td>
-              </tr>
-            `).join("")
-          : '<tr><td colspan="3" class="empty">Chưa có shipper nào.</td></tr>';
-
-        $("notice").innerHTML = "<b>Dữ liệu trực tiếp:</b> Danh sách shipper được tải từ Edge Function List-shipper của Supabase.";
-      } catch (error) {
-        $("shipperCount").textContent = "!";
-        $("shipperCaption").textContent = "Không tải được";
-        $("shipperRows").innerHTML = `<tr><td colspan="3" class="empty">${escapeHtml(error.message)}</td></tr>`;
-        $("notice").textContent = "Không tải được danh sách shipper. Kiểm tra quyền Admin và cấu hình Edge Function List-shipper.";
-      }
-    }
-
-    async function loginShipper(email, password) {
-      const response = await fetch(SHIPPER_LOGIN_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": SUPABASE_ANON_KEY
-        },
-        body: JSON.stringify({ email, password })
-      });
-
-      // Read response safely so non-JSON gateway errors are also understandable.
-      const raw = await response.text();
-      let result;
-      try {
-        result = JSON.parse(raw);
-      } catch {
-        throw new Error(`Shipper API trả về HTTP ${response.status}: ${raw.slice(0, 180) || "Không có nội dung phản hồi"}`);
-      }
-
-      if (!response.ok || !result.success) {
-        throw new Error(result.message || `Đăng nhập shipper thất bại (HTTP ${response.status}).`);
-      }
-
-      if (result.user?.must_change_password) {
-        showMsg(
-          $("loginMsg"),
-          "Đăng nhập xác thực thành công, nhưng tài khoản đang bắt buộc đổi mật khẩu. Chức năng đổi mật khẩu trên web chưa được triển khai nên chưa thể vào khu vực Shipper.",
-          "info"
-        );
-        return;
-      }
-
-      showMsg(
-        $("loginMsg"),
-        "Thông tin đăng nhập Shipper hợp lệ. Giao diện làm việc dành cho Shipper sẽ được triển khai ở bước tiếp theo.",
-        "info"
-      );
-    }
-
-    async function loginAdmin(email, password) {
-      const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) throw error;
-
-      const { data: profile, error: profileError } = await sb
-        .from("profiles")
-        .select("id, full_name, role, is_active")
-        .eq("id", data.user.id)
-        .single();
-
-      if (profileError) throw profileError;
-      if (profile.role !== "admin") throw new Error("Tài khoản này không có quyền quản trị.");
-      if (profile.is_active === false) throw new Error("Tài khoản quản trị đang bị khóa.");
-
-      $("loginView").classList.add("hidden");
-      $("appView").classList.remove("hidden");
-      $("userName").textContent = profile.full_name || "Admin";
-      await loadShippers();
-    }
-
-    $("loginForm").addEventListener("submit", async event => {
-      event.preventDefault();
-
-      const role = $("role").value;
-      const email = $("email").value.trim();
-      const password = $("password").value;
-      const button = $("loginBtn");
-
-      button.disabled = true;
-      button.textContent = "Đang đăng nhập…";
-      $("loginMsg").className = "msg";
-
-      try {
-        if (role === "shipper") {
-          await loginShipper(email, password);
-        } else {
-          await loginAdmin(email, password);
-        }
-      } catch (error) {
-        showMsg($("loginMsg"), error.message || "Đăng nhập thất bại.", "error");
-      } finally {
-        button.disabled = false;
-        button.textContent = "Đăng nhập";
-      }
+    const response = await fetch(UPDATE_SHIPPER_NAME_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_ANON_KEY,
+        "Authorization": `Bearer ${session.access_token}`
+      },
+      body: JSON.stringify({ display_name: newName })
     });
 
-    $("logout").addEventListener("click", async () => {
-      await sb.auth.signOut();
-      $("appView").classList.add("hidden");
-      $("loginView").classList.remove("hidden");
-    });
+    const raw = await response.text();
+    let result;
+    try { result = JSON.parse(raw); }
+    catch { throw new Error(`API đổi tên trả về HTTP ${response.status}: ${raw.slice(0, 160) || "Không có phản hồi"}`); }
 
-    $("refresh").addEventListener("click", loadShippers);
-    $("shipperNav").addEventListener("click", () => $("shipperPanel").scrollIntoView({ behavior:"smooth" }));
-    $("mobileShippers").addEventListener("click", () => $("shipperPanel").scrollIntoView({ behavior:"smooth" }));
-  </script>
-</body>
-</html>
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || "Không thể cập nhật tên hoạt động.");
+    }
+
+    currentProfile.full_name = result.user?.full_name || newName;
+    $("shipperGreeting").textContent = `Xin chào, ${currentProfile.full_name}!`;
+    $("userPill").textContent = `SHIPPER · ${currentProfile.full_name}`;
+    input.value = currentProfile.full_name;
+    message.textContent = "Đã cập nhật tên hoạt động thành công.";
+    message.style.color = "#16834a";
+  } catch (error) {
+    message.textContent = error.message || "Có lỗi khi cập nhật tên.";
+    message.style.color = "#b42318";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Lưu tên";
+  }
+}
+
+async function loginAdmin(email,password) {
+  const {data,error}=await sb.auth.signInWithPassword({email,password}); if(error) throw error;
+  const {data:p,error:pe}=await sb.from("profiles").select("id,full_name,role,is_active").eq("id",data.user.id).single();
+  if(pe) throw pe;
+  if(p.role!=="admin") throw new Error("Tài khoản này không có quyền quản trị.");
+  if(p.is_active===false) throw new Error("Tài khoản quản trị đang bị khóa.");
+  currentProfile={...p,role:"admin"};
+  $("sideLabel").textContent="MENU QUẢN TRỊ";
+  renderNav([{id:"overview",label:"▦ Tổng quan"},{id:"shippers",label:"♧ Quản lý shipper"},{id:"orders",label:"▤ Quản lý đơn hàng"},{id:"history",label:"◷ Lịch sử giao hàng"}]);
+  showApp(p.full_name||"Admin","admin"); renderAdminPage("overview");
+}
+async function loginShipper(email,password) {
+  const response=await fetch(SHIPPER_LOGIN_URL,{method:"POST",headers:{"Conten
