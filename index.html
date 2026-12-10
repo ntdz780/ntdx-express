@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NTDX EXPRESS — Đăng nhập</title>
+  <meta name="theme-color" content="#16834a">
+  <style>
+    :root {
+      --green: #16834a;
+      --green-dark: #11683b;
+      --green-soft: #eaf6ef;
+      --ink: #17231c;
+      --muted: #718078;
+      --line: #e5ece7;
+      --surface: #ffffff;
+      --bg: #f5f8f6;
+      --danger: #b42318;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 24px; background: var(--bg); color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .shell { width: min(100%, 980px); display: grid; grid-template-columns: 1fr 1fr;
+      overflow: hidden; border: 1px solid var(--line); border-radius: 26px;
+      background: var(--surface); box-shadow: 0 22px 70px rgba(24, 62, 39, .08); }
+    .intro { padding: 54px 46px; color: white; background:
+      radial-gradient(circle at 85% 15%, rgba(255,255,255,.18), transparent 30%),
+      linear-gradient(145deg, #1b9656, #11683b); display: flex; flex-direction: column; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .4px; }
+    .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px;
+      color: var(--green); background: white; font-size: 21px; }
+    .intro h1 { margin: 62px 0 14px; font-size: clamp(32px, 4vw, 46px); line-height: 1.08; letter-spacing: -1.5px; }
+    .intro p { max-width: 340px; color: rgba(255,255,255,.82); line-height: 1.7; margin: 0; }
+    .intro-foot { margin-top: 70px; color: rgba(255,255,255,.68); font-size: 12px; }
+    .panel { padding: 54px 48px; display: flex; flex-direction: column; justify-content: center; }
+    .eyebrow { color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
+    h2 { margin: 10px 0 8px; font-size: 29px; letter-spacing: -.8px; }
+    .sub { color: var(--muted); font-size: 14px; line-height: 1.6; margin: 0 0 28px; }
+    label { display: block; margin: 17px 0 8px; font-size: 13px; font-weight: 700; }
+    input, select { width: 100%; height: 48px; border: 1px solid var(--line); border-radius: 12px;
+      padding: 0 14px; background: #fff; color: var(--ink); font: inherit; outline: none; }
+    input:focus, select:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(22,131,74,.10); }
+    button { width: 100%; height: 50px; margin-top: 24px; border: 0; border-radius: 12px;
+      color: white; background: var(--green); font: inherit; font-weight: 750; cursor: pointer;
+      transition: .15s ease; }
+    button:hover { background: var(--green-dark); transform: translateY(-1px); }
+    button:disabled { opacity: .65; cursor: wait; transform: none; }
+    .message { display: none; margin-top: 16px; padding: 12px 14px; border-radius: 10px;
+      font-size: 13px; line-height: 1.5; }
+    .message.error { display: block; color: var(--danger); background: #fff1f0; }
+    .message.info { display: block; color: #245b3d; background: var(--green-soft); }
+    .hint { margin-top: 22px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    @media (max-width: 720px) {
+      body { padding: 14px; }
+      .shell { grid-template-columns: 1fr; border-radius: 20px; }
+      .intro { padding: 25px 26px 28px; }
+      .intro h1 { margin: 32px 0 10px; font-size: 32px; }
+      .intro-foot { margin-top: 28px; }
+      .panel { padding: 34px 26px 38px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="intro">
+      <div class="brand"><div class="brand-mark">N</div><span>NTDX EXPRESS</span></div>
+      <div>
+        <h1>Giao hàng<br>đơn giản hơn.</h1>
+        <p>Nền tảng quản lý vận chuyển và theo dõi đơn hàng tập trung dành cho đội ngũ NTDX EXPRESS.</p>
+      </div>
+      <div class="intro-foot">© 2026 NTDX EXPRESS · Delivery management</div>
+    </section>
+
+    <section class="panel">
+      <div class="eyebrow">Welcome back</div>
+      <h2>Đăng nhập</h2>
+      <p class="sub">Đăng nhập bằng tài khoản được cấp để tiếp tục.</p>
+
+      <form id="loginForm">
+        <label for="role">Loại tài khoản</label>
+        <select id="role" name="role">
+          <option value="shipper">Shipper</option>
+          <option value="admin">Quản trị viên</option>
+        </select>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="username" placeholder="name@example.com" required>
+
+        <label for="password">Mật khẩu</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required>
+
+        <button id="submitBtn" type="submit">Đăng nhập</button>
+        <div id="message" class="message" role="status" aria-live="polite"></div>
+      </form>
+      <p class="hint">Nếu đây là lần đăng nhập đầu tiên, hệ thống có thể yêu cầu đổi mật khẩu. Không chia sẻ mật khẩu hoặc token cho người khác.</p>
+    </section>
+  </main>
+
+  <!-- Thay SUPABASE_ANON_KEY bằng anon/publishable key trong Supabase Project Settings → API. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://zgkheomgppencxxndbyp.supabase.co";
+    const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_KEY_HERE";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const form = document.getElementById("loginForm");
+    const button = document.getElementById("submitBtn");
+    const message = document.getElementById("message");
+
+    function showMessage(text, type = "info") {
+      message.textContent = text;
+      message.className = `message ${type}`;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const role = document.getElementById("role").value;
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      if (SUPABASE_ANON_KEY === "PASTE_YOUR_SUPABASE_ANON_KEY_HERE") {
+        showMessage("Cần thêm Supabase Anon/Publishable Key trước khi đăng nhập.", "error");
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "Đang đăng nhập…";
+      message.className = "message";
+
+      try {
+        if (role === "shipper") {
+          const response = await fetch(`${SUPABASE_URL}/functions/v1/shipper-login`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": SUPABASE_ANON_KEY
+            },
+            body: JSON.stringify({ email, password })
+          });
+          const result = await response.json();
+          if (!response.ok || !result.success) {
+            throw new Error(result.message || "Không thể đăng nhập shipper.");
+          }
+
+          // Keep the session only for this browser tab. Never print tokens to the page.
+          sessionStorage.setItem("ntdx_shipper_session", JSON.stringify(result.session || {}));
+          sessionStorage.setItem("ntdx_user", JSON.stringify(result.user || {}));
+
+          if (result.user?.must_change_password) {
+            showMessage("Đăng nhập thành công. Tài khoản đang yêu cầu đổi mật khẩu; cần hoàn thiện màn hình đổi mật khẩu trước khi vào hệ thống.", "info");
+          } else {
+            showMessage("Đăng nhập shipper thành công. Bước tiếp theo là kết nối trang tổng quan shipper.", "info");
+          }
+        } else {
+          const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          if (!data.user) throw new Error("Không nhận được thông tin tài khoản.");
+
+          const { data: profile, error: profileError } = await supabaseClient
+            .from("profiles")
+            .select("id, full_name, role, is_active")
+            .eq("id", data.user.id)
+            .single();
+
+          if (profileError) throw profileError;
+          if (profile.role !== "admin") throw new Error("Tài khoản này không có quyền quản trị.");
+          if (profile.is_active === false) throw new Error("Tài khoản quản trị đang bị khóa.");
+
+          showMessage(`Đăng nhập quản trị thành công. Xin chào ${profile.full_name || "Admin"}! Bước tiếp theo là kết nối Dashboard.`, "info");
+        }
+      } catch (error) {
+        showMessage(error.message || "Đã xảy ra lỗi khi đăng nhập.", "error");
+      } finally {
+        button.disabled = false;
+        button.textContent = "Đăng nhập";
+      }
+    });
+  </script>
+</body>
+</html>
