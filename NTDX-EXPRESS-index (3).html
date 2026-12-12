@@ -1,0 +1,1265 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#16834a">
+<title>NTDX EXPRESS</title>
+<style>
+:root{--g:#16834a;--gd:#11683b;--gs:#eaf6ef;--ink:#17231c;--muted:#718078;--line:#e5ece7;--bg:#f5f8f6;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.login{min-height:100vh;display:grid;place-items:center;padding:18px}.card{width:min(920px,100%);display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 18px 60px #183e2710}.intro{padding:42px;background:linear-gradient(145deg,#1b9656,#11683b);color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:500px}.brand,.topbrand{display:flex;align-items:center;gap:10px;font-weight:850}.mark{width:40px;height:40px;border-radius:13px;background:#fff;color:var(--g);display:grid;place-items:center;font-weight:900}.intro h1{font-size:40px;line-height:1.08;margin:50px 0 12px}.intro p{line-height:1.7;color:#ffffffd9}.intro small{color:#ffffffa8}.formbox{padding:42px;display:flex;flex-direction:column;justify-content:center}.eyebrow{font-size:12px;font-weight:850;letter-spacing:1.3px;color:var(--g)}h2{font-size:29px;margin:9px 0}.muted{color:var(--muted);line-height:1.6}label{display:block;font-size:13px;font-weight:700;margin:17px 0 8px}input,select{width:100%;height:48px;border:1px solid var(--line);border-radius:11px;padding:0 13px;background:#fff}input:focus,select:focus{outline:2px solid #16834a30;border-color:var(--g)}.primary{border:0;border-radius:11px;background:var(--g);color:#fff;font-weight:750;padding:14px}.primary:hover{background:var(--gd)}.primary:disabled{opacity:.6;cursor:wait}.msg{display:none;margin-top:14px;padding:12px;border-radius:10px;font-size:13px;line-height:1.5}.msg.show{display:block}.error{background:#fff1f0;color:var(--red)}.info{background:var(--gs);color:#245b3d}.hint{font-size:12px;color:var(--muted);line-height:1.6;margin-top:20px}
+.top{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4%;position:sticky;top:0;z-index:5}.topbrand .mark{background:var(--g);color:#fff}.topright{display:flex;align-items:center;gap:12px}.pill{background:var(--gs);color:var(--gd);padding:8px 12px;border-radius:30px;font-size:12px;font-weight:750}.logout,.refresh,.secondary{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-weight:700}.layout{display:grid;grid-template-columns:220px 1fr;max-width:1400px;margin:auto;min-height:calc(100vh - 66px)}aside{background:#fff;border-right:1px solid var(--line);padding:24px 14px}.side-label{font-size:10px;letter-spacing:1.2px;color:#9aa69f;font-weight:800;padding:0 10px 12px}.nav{display:block;width:100%;padding:12px;text-align:left;border:0;border-radius:10px;background:transparent;color:#617067;font-weight:650;margin:3px 0}.nav.active,.nav:hover{background:var(--gs);color:var(--gd)}main{padding:30px clamp(16px,4vw,38px) 50px;min-width:0}.head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:22px}.head h1{margin:0 0 5px;font-size:27px}.head p{margin:0;color:var(--muted);font-size:14px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:15px}.stat{padding:17px}.statlabel{font-size:12px;color:var(--muted);font-weight:700}.value{font-size:29px;font-weight:850;margin-top:12px}.note{font-size:11px;color:var(--muted);margin-top:3px}.panel{margin-top:20px;overflow:hidden}.panelhead{display:flex;justify-content:space-between;gap:10px;padding:17px 19px;border-bottom:1px solid var(--line)}.panelhead h3{margin:0;font-size:16px}.panelhead span{font-size:12px;color:var(--muted)}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:480px}th,td{text-align:left;padding:14px 19px;border-bottom:1px solid #edf1ee;font-size:13px}th{font-size:11px;color:#819087;background:#fbfcfb}.empty{text-align:center;color:var(--muted);padding:25px}.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800}.on{background:#e9f7ef;color:#16834a}.off{background:#fff1f0;color:#b42318}.notice{margin-top:18px;padding:15px;border:1px dashed #cbd8cf;border-radius:12px;color:#607067;font-size:13px;line-height:1.6;background:#fff}.welcome{background:linear-gradient(120deg,#eaf6ef,#fff);border:1px solid #d9ecdf;border-radius:16px;padding:22px;margin-bottom:18px}.welcome h2{margin:0 0 5px}.welcome p{margin:0;color:var(--muted);font-size:14px}.name-tools{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:16px}.name-tools input{max-width:280px;height:42px}.name-tools button{padding:10px 13px}.name-msg{font-size:12px;margin-top:9px;color:var(--muted)}.mobile{display:none}.tag{font-size:11px;color:var(--gd);background:var(--gs);border-radius:20px;padding:5px 9px;font-weight:800}.action-btn{border:0;border-radius:9px;background:var(--g);color:#fff;font-size:12px;font-weight:750;padding:9px 11px;white-space:nowrap}.action-btn:disabled{opacity:.6;cursor:wait}.action-cell{min-width:145px}.delete-btn{border:1px solid #f0c9c6;background:#fff1f0;color:#b42318;border-radius:9px;font-size:12px;font-weight:800;padding:9px 11px;white-space:nowrap}.delete-btn:disabled{opacity:.6;cursor:wait}.warning-btn{border:1px solid #f0c9c6;background:#fff7f6;color:#b42318;border-radius:9px;font-size:12px;font-weight:800;padding:9px 11px;white-space:nowrap}.success-btn{border:0;border-radius:9px;background:#16834a;color:#fff;font-size:12px;font-weight:750;padding:9px 11px;white-space:nowrap}.warning-btn:disabled,.success-btn:disabled{opacity:.6;cursor:wait}.create-shipper-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.create-shipper-grid label{margin-top:5px}.create-shipper-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+
+.proof-modal{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px}
+.proof-modal.hidden{display:none!important}
+.proof-backdrop{position:absolute;inset:0;background:#102018a8}
+.proof-dialog{position:relative;width:min(820px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:18px;padding:20px;box-shadow:0 24px 80px #0003}
+.proof-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.proof-dialog-head h2{font-size:21px;margin:0 0 4px}
+.proof-close{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 11px;font-weight:750}
+.proof-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.proof-card{border:1px solid var(--line);border-radius:13px;padding:12px;min-width:0}
+.proof-card h3{font-size:14px;margin:0 0 9px}
+.proof-card img{display:block;width:100%;max-height:360px;object-fit:contain;background:#f3f6f4;border-radius:9px}
+.proof-meta{font-size:12px;color:var(--muted);line-height:1.6;margin:9px 0 0;overflow-wrap:anywhere}
+.proof-link{display:inline-block;margin-top:8px;color:var(--gd);font-size:12px;font-weight:750}
+.proof-empty{display:grid;place-items:center;min-height:140px;border:1px dashed #cad6cd;border-radius:9px;color:var(--muted);font-size:13px;text-align:center;padding:16px}
+.proof-info{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:13px;line-height:1.7}
+
+.login-track{margin-top:22px}
+.track-divider{height:1px;background:var(--line);margin-bottom:18px}
+.login-track h3{font-size:17px;margin:7px 0 5px}
+.login-track .muted{font-size:13px;margin:0}
+.tracking-form{display:flex;gap:10px;margin-top:14px}
+.tracking-form input{min-width:0;flex:1}
+.tracking-form button{min-width:104px}
+.tracking-footnote{font-size:11px;color:var(--muted);margin:12px 0 0;line-height:1.5}
+.tracking-result{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:16px}
+.tracking-result-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:14px}
+.tracking-code{font-size:13px;color:var(--muted)}
+.tracking-current{font-size:16px;font-weight:850;color:var(--gd);margin-top:5px}
+.tracking-timeline{display:grid;gap:0}
+.tracking-step{display:grid;grid-template-columns:22px 1fr;gap:10px;position:relative;min-height:52px}
+.tracking-step:not(:last-child):before{content:"";position:absolute;left:8px;top:17px;bottom:-2px;width:2px;background:#e4ebe6}
+.tracking-dot{width:18px;height:18px;border-radius:50%;border:2px solid #cbd6ce;background:#fff;z-index:1;margin-top:1px}
+.tracking-step.done .tracking-dot{border-color:var(--g);background:var(--g);box-shadow:inset 0 0 0 4px #fff}
+.tracking-step strong{display:block;font-size:13px}
+.tracking-step small{display:block;color:var(--muted);font-size:11px;margin:3px 0 12px}
+.tracking-cancelled{background:#fff1f0;color:var(--red);border-radius:10px;padding:12px;font-size:13px;font-weight:750}
+
+.notify-wrap{position:relative}
+.notify-btn{position:relative;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-weight:750;min-width:42px}
+.notify-count{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:20px;background:#b42318;color:#fff;font-size:10px;display:grid;place-items:center;border:2px solid #fff}
+.notify-panel{position:absolute;right:0;top:48px;width:min(360px,calc(100vw - 28px));max-height:430px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px #10201824;z-index:40}
+.notify-panel.hidden{display:none!important}
+.notify-head{display:flex;justify-content:space-between;align-items:center;padding:13px 14px;border-bottom:1px solid var(--line);font-weight:800}
+.notify-head button{border:0;background:transparent;color:var(--gd);font-size:12px;font-weight:750}
+.notify-item{padding:12px 14px;border-bottom:1px solid #edf1ee;font-size:12px;line-height:1.5}
+.notify-item.unread{background:#f0f8f3}
+.notify-item strong{display:block;font-size:13px;margin-bottom:3px}
+.notify-time{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.notify-empty{padding:24px 14px;text-align:center;color:var(--muted);font-size:12px}
+.notify-toast{position:fixed;right:18px;top:82px;z-index:60;width:min(360px,calc(100vw - 36px));background:#173c28;color:#fff;padding:14px 16px;border-radius:13px;box-shadow:0 14px 38px #0003;font-size:13px;line-height:1.5;opacity:0;transform:translateY(-8px);pointer-events:none;transition:.2s}
+.notify-toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:620px){.notify-panel{position:fixed;right:12px;top:72px}.topright{gap:7px}.notify-btn{padding:8px 9px}}
+
+@media(max-width:620px){.tracking-form{flex-direction:column}.tracking-form button{width:100%}}
+@media(max-width:620px){.proof-grid{grid-template-columns:1fr}.proof-dialog{padding:15px}.proof-card img{max-height:280px}}
+@media(max-width:740px){.create-shipper-grid{grid-template-columns:1fr}#createOrderForm{grid-template-columns:1fr!important}#createOrderForm>div{grid-column:1!important}.card{grid-template-columns:1fr}.intro{min-height:300px;padding:25px}.intro h1{font-size:32px;margin:28px 0 8px}.formbox{padding:30px 24px}.layout{display:block}aside{display:none}main{padding-top:22px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{padding:13px}.value{font-size:25px}.pill{display:none}.mobile{display:flex;gap:6px;overflow:auto;padding:9px;background:#fff;border-bottom:1px solid var(--line)}.mobile .nav{white-space:nowrap;width:auto;margin:0;padding:9px 11px;font-size:12px}.head h1{font-size:24px}}
+</style>
+</head>
+<body>
+<section id="loginView" class="login">
+  <div class="card">
+    <div class="intro">
+      <div class="brand"><span class="mark">N</span> NTDX EXPRESS</div>
+      <div><h1>Giao hàng<br>đơn giản hơn.</h1><p>Nền tảng quản lý vận chuyển và theo dõi đơn hàng tập trung dành cho đội ngũ NTDX EXPRESS.</p></div>
+      <small>© 2026 NTDX EXPRESS · Delivery management</small>
+    </div>
+    <div class="formbox">
+      <div class="eyebrow">WELCOME BACK</div><h2>Đăng nhập</h2>
+      <p class="muted">Đăng nhập bằng tài khoản được cấp để tiếp tục.</p>
+      <form id="loginForm">
+        <label for="role">Loại tài khoản</label>
+        <select id="role"><option value="admin">Quản trị viên</option><option value="shipper">Shipper</option></select>
+        <label for="email">Email</label><input id="email" type="email" autocomplete="username" required placeholder="name@example.com">
+        <label for="password">Mật khẩu</label><input id="password" type="password" autocomplete="current-password" required placeholder="Nhập mật khẩu">
+        <button id="loginBtn" class="primary" style="width:100%;margin-top:23px" type="submit">Đăng nhập</button>
+        <div id="loginMsg" class="msg" role="status" aria-live="polite"></div>
+      </form>
+      <p class="hint">Không chia sẻ mật khẩu hoặc token. Nếu tài khoản yêu cầu đổi mật khẩu, hệ thống sẽ hướng dẫn đổi trước khi tiếp tục.</p>
+      <section id="customerTracking" class="login-track">
+        <div class="track-divider"></div>
+        <div class="eyebrow">DÀNH CHO KHÁCH HÀNG</div>
+        <h3>Tra cứu trạng thái đơn hàng</h3>
+        <p class="muted">Nhập mã đơn hàng để xem tiến trình giao hàng. Khách hàng không cần đăng nhập.</p>
+        <form id="trackingForm" class="tracking-form">
+          <input id="trackingOrderCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="25" placeholder="NTDX-XXXXXXXX-XXXXXXXX" pattern="NTDX-[A-Za-z0-9]{8}-[A-Za-z0-9]{8}" required aria-label="Mã đơn hàng">
+          <button id="trackingBtn" class="primary" type="submit">Tra cứu</button>
+        </form>
+        <div id="trackingMessage" class="msg" role="status" aria-live="polite"></div>
+        <div id="trackingResult"></div>
+        <p class="tracking-footnote">Chỉ nhập mã đơn do NTDX EXPRESS cung cấp. Hệ thống không hiển thị số điện thoại, địa chỉ hoặc ảnh chứng từ.</p>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section id="appView" class="hidden">
+  <header class="top">
+    <div class="topbrand"><span class="mark">N</span> NTDX EXPRESS</div>
+    <div class="topright"><span id="userPill" class="pill">TÀI KHOẢN</span><div class="notify-wrap"><button id="notifyBtn" class="notify-btn" type="button" aria-label="Thông báo" aria-expanded="false">♧<span id="notifyCount" class="notify-count hidden">0</span></button><section id="notifyPanel" class="notify-panel hidden"><div class="notify-head"><span>Thông báo</span><button id="markNotificationsRead" type="button">Đánh dấu đã đọc</button></div><div id="notifyList"><div class="notify-empty">Chưa có thông báo.</div></div></section></div><button id="logoutBtn" class="logout" type="button">Đăng xuất</button></div>
+  </header>
+  <nav class="mobile" id="mobileNav"></nav>
+  <div class="layout">
+    <aside><div class="side-label" id="sideLabel">MENU</div><div id="sideNav"></div></aside>
+    <main id="mainContent"></main>
+  </div>
+</section>
+<div id="notifyToast" class="notify-toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://zgkheomgppencxxndbyp.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_MsruTTdEFp9IkgT4WJ9_YQ_pxHcyQc6";
+const SHIPPER_LOGIN_URL = `${SUPABASE_URL}/functions/v1/bright-worker`;
+// Function super-action hiện chứa API List Shipper đã test HTTP 200.
+const LIST_SHIPPER_URL = `${SUPABASE_URL}/functions/v1/super-action`;
+const CREATE_SHIPPER_URL = `${SUPABASE_URL}/functions/v1/admin-create-shipper`;
+const CHANGE_PASSWORD_URL = `${SUPABASE_URL}/functions/v1/shipper-change-password`;
+// Sau khi deploy function đổi tên, thay slug bên dưới bằng đúng Function URL trong Supabase.
+const UPDATE_SHIPPER_NAME_URL = `${SUPABASE_URL}/functions/v1/shipper-update-name`;
+const CREATE_ORDER_URL = `${SUPABASE_URL}/functions/v1/create-order`;
+const ASSIGN_ORDER_URL = `${SUPABASE_URL}/functions/v1/assign-order-`;
+const ACCEPT_ORDER_URL = `${SUPABASE_URL}/functions/v1/shipper-accept-order`;
+const DELIVERY_OPS_URL = `${SUPABASE_URL}/functions/v1/delivery-ops`;
+const ARCHIVE_ORDER_URL = `${SUPABASE_URL}/functions/v1/admin-archive-order`;
+const ORDER_CANCELLATION_URL = `${SUPABASE_URL}/functions/v1/order-cancellation`;
+const TRACK_ORDER_URL = `${SUPABASE_URL}/functions/v1/track-order`;
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const $ = id => document.getElementById(id);
+let currentProfile = null;
+let ordersRealtimeChannel = null;
+let notifications = [];
+let notificationSequence = 0;
+const lastOrderRealtimeState = new Map();
+
+function formatNotificationTime(value) {
+  const date = new Date(value || Date.now());
+  return Number.isNaN(date.getTime()) ? "Vừa xong" : date.toLocaleString("vi-VN", {day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+}
+
+function renderNotifications() {
+  const list = $("notifyList");
+  if (!list) return;
+  const unread = notifications.filter(item => !item.read).length;
+  const count = $("notifyCount");
+  if (count) {
+    count.textContent = unread > 99 ? "99+" : String(unread);
+    count.classList.toggle("hidden", unread === 0);
+  }
+  list.innerHTML = notifications.length ? notifications.map(item => `
+    <article class="notify-item ${item.read ? "" : "unread"}">
+      <strong>${escapeHtml(item.title)}</strong>
+      <span>${escapeHtml(item.message)}</span>
+      <span class="notify-time">${escapeHtml(formatNotificationTime(item.createdAt))}</span>
+    </article>`).join("") : '<div class="notify-empty">Chưa có thông báo.</div>';
+}
+
+function addOrderNotification(title, message) {
+  notifications.unshift({id:++notificationSequence,title,message,createdAt:new Date().toISOString(),read:false});
+  notifications = notifications.slice(0,30);
+  renderNotifications();
+  const toast = $("notifyToast");
+  if (toast) {
+    toast.textContent = `${title}: ${message}`;
+    toast.classList.add("show");
+    window.clearTimeout(window.__ntdxNotifyToastTimer);
+    window.__ntdxNotifyToastTimer = window.setTimeout(() => toast.classList.remove("show"), 4500);
+  }
+}
+
+function stopOrderNotifications() {
+  if (ordersRealtimeChannel) {
+    sb.removeChannel(ordersRealtimeChannel);
+    ordersRealtimeChannel = null;
+  }
+  lastOrderRealtimeState.clear();
+}
+
+function startOrderNotifications() {
+  stopOrderNotifications();
+  if (!currentProfile?.id || !currentProfile?.role) return;
+
+  const channelName = `orders-notifications-${currentProfile.role}-${currentProfile.id}`;
+  let changes = sb.channel(channelName);
+  const config = {event:"*",schema:"public",table:"orders"};
+  if (currentProfile.role === "shipper") config.filter = `assigned_to=eq.${currentProfile.id}`;
+
+  changes = changes.on("postgres_changes", config, payload => {
+    const order = payload.new || payload.old || {};
+    const orderId = order.id || payload.old?.id;
+    const orderCode = order.order_code || "Đơn hàng";
+    if (!orderId) return;
+
+    // Dedupe updates that only change proof metadata or other non-status fields.
+    const stateKey = `${order.status || ""}|${order.assigned_to || ""}|${order.is_archived === true}`;
+    if (lastOrderRealtimeState.get(orderId) === stateKey) return;
+    lastOrderRealtimeState.set(orderId, stateKey);
+
+    if (payload.eventType === "INSERT") {
+      addOrderNotification("Đơn hàng mới", `${orderCode} vừa được tạo.`);
+      return;
+    }
+
+    if (payload.eventType === "DELETE") {
+      addOrderNotification("Đơn hàng đã thay đổi", `${orderCode} không còn trong danh sách.`);
+      return;
+    }
+
+    if (currentProfile.role === "shipper" && order.assigned_to === currentProfile.id) {
+      addOrderNotification("Đơn hàng được cập nhật", `${orderCode} · ${order.status || "Đã có thay đổi"}.`);
+    } else if (currentProfile.role === "admin") {
+      addOrderNotification("Đơn hàng được cập nhật", `${orderCode} · ${order.status || "Đã có thay đổi"}.`);
+    }
+  });
+
+  ordersRealtimeChannel = changes.subscribe(status => {
+    if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+      console.warn("Realtime notifications connection:", status);
+    }
+  });
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function showMessage(el, text, type="info") {
+  el.textContent = text;
+  el.className = `msg show ${type}`;
+}
+function showApp(name, role) {
+  $("loginView").classList.add("hidden");
+  $("appView").classList.remove("hidden");
+  $("userPill").textContent = role === "admin" ? `ADMIN · ${name}` : `SHIPPER · ${name}`;
+}
+function showLogin() {
+  $("appView").classList.add("hidden");
+  $("loginView").classList.remove("hidden");
+}
+function renderNav(items) {
+  $("sideNav").innerHTML = items.map((item,i)=>`<button class="nav ${i===0?"active":""}" data-page="${item.id}" type="button">${item.label}</button>`).join("");
+  $("mobileNav").innerHTML = items.map((item,i)=>`<button class="nav ${i===0?"active":""}" data-page="${item.id}" type="button">${item.label}</button>`).join("");
+  document.querySelectorAll("[data-page]").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===btn.dataset.page));
+    if (currentProfile?.role === "admin") renderAdminPage(btn.dataset.page);
+    else renderShipperPage(btn.dataset.page);
+  }));
+}
+function formatTrackingTime(value) {
+  if (!value) return "Chưa ghi nhận";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Chưa ghi nhận";
+  return date.toLocaleString("vi-VN", { day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit" });
+}
+
+function renderCustomerTracking(order) {
+  const result = $("trackingResult");
+  const states = ["Chờ phân công", "Nhận đơn", "Đã lấy hàng", "Đang giao", "Đã giao"];
+  const labels = ["Đơn hàng đã được tạo", "Shipper đã nhận đơn", "Shipper đã lấy hàng", "Đơn hàng đang được vận chuyển", "Giao hàng thành công"];
+  const currentIndex = states.indexOf(order.status);
+  if (order.status === "Đã hủy") {
+    result.innerHTML = `<section class="tracking-result"><div class="tracking-result-head"><div><div class="tracking-code">Mã đơn: <b>${escapeHtml(order.order_code || "—")}</b></div><div class="tracking-current" style="color:var(--red)">Đơn hàng đã bị hủy</div></div><span class="status off">Đã hủy</span></div><div class="tracking-cancelled">Đơn hàng này đã kết thúc và không tiếp tục vận chuyển.</div><p class="tracking-footnote">Ngày tạo đơn: ${escapeHtml(formatTrackingTime(order.created_at))}</p></section>`;
+    return;
+  }
+
+  const events = [
+    order.created_at,
+    null,
+    order.picked_up_at || order.pickup_proof_at,
+    null,
+    order.delivered_at || order.delivery_proof_at
+  ];
+  const timeline = states.map((state, index) => {
+    const done = currentIndex >= index;
+    const detail = events[index] ? formatTrackingTime(events[index]) : (done ? "Đã cập nhật trạng thái" : "Đang chờ");
+    return `<div class="tracking-step ${done ? "done" : ""}"><span class="tracking-dot"></span><div><strong>${labels[index]}</strong><small>${escapeHtml(detail)}</small></div></div>`;
+  }).join("");
+
+  result.innerHTML = `<section class="tracking-result"><div class="tracking-result-head"><div><div class="tracking-code">Mã đơn: <b>${escapeHtml(order.order_code || "—")}</b></div><div class="tracking-current">${escapeHtml(order.status || "Đang cập nhật")}</div></div>${statusBadge(order.status)}</div><div class="tracking-timeline">${timeline}</div><p class="tracking-footnote">Thông tin được cập nhật từ hệ thống NTDX EXPRESS.</p></section>`;
+}
+
+async function lookupCustomerOrder(rawCode) {
+  const orderCode = String(rawCode || "").trim().toUpperCase();
+  const message = $("trackingMessage");
+  const resultBox = $("trackingResult");
+  const button = $("trackingBtn");
+  const codePattern = /^NTDX-[A-Z0-9]{8}-[A-Z0-9]{8}$/;
+
+  if (!codePattern.test(orderCode)) {
+    showMessage(message, "Mã đơn phải có dạng NTDX-XXXXXXXX-XXXXXXXX.", "error");
+    resultBox.innerHTML = "";
+    return;
+  }
+
+  $("trackingOrderCode").value = orderCode;
+  button.disabled = true;
+  button.textContent = "Đang tra cứu…";
+  message.className = "msg";
+  resultBox.innerHTML = "";
+  try {
+    const response = await fetch(TRACK_ORDER_URL, {
+      method: "POST",
+      headers: { "Content-Type":"application/json", "apikey":SUPABASE_ANON_KEY },
+      body: JSON.stringify({ order_code: orderCode })
+    });
+    const raw = await response.text();
+    let data;
+    try { data = JSON.parse(raw); }
+    catch { throw new Error(`Máy chủ tra cứu trả về HTTP ${response.status}: ${raw.slice(0,160) || "Phản hồi không hợp lệ"}`); }
+    if (!response.ok || !data.success || !data.order) {
+      throw new Error(data.message || "Không tìm thấy đơn hàng. Hãy kiểm tra lại mã đơn.");
+    }
+    renderCustomerTracking(data.order);
+  } catch (error) {
+    showMessage(message, error.message || "Không thể tra cứu đơn hàng. Vui lòng thử lại.", "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Tra cứu";
+  }
+}
+
+function initializeCustomerTracking() {
+  const form = $("trackingForm");
+  if (!form) return;
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    lookupCustomerOrder($("trackingOrderCode").value);
+  });
+
+  const orderCode = new URLSearchParams(window.location.search).get("track");
+  if (orderCode) {
+    $("trackingOrderCode").value = orderCode.toUpperCase();
+    lookupCustomerOrder(orderCode);
+  }
+}
+
+async function loadShippers() {
+  $("shipperRows").innerHTML = '<tr><td colspan="3" class="empty">Đang tải…</td></tr>';
+  try {
+    const {data:{session}} = await sb.auth.getSession();
+    if (!session?.access_token) throw new Error("Phiên đăng nhập hết hạn.");
+    const response = await fetch(LIST_SHIPPER_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":`Bearer ${session.access_token}`},
+      body:"{}"
+    });
+    let raw;
+    try {
+      raw = await response.text();
+    } catch (readError) {
+      throw new Error("Không đọc được phản hồi từ super-action. Kiểm tra CORS và kết nối mạng.");
+    }
+    let result;
+    try {
+      result = JSON.parse(raw);
+    } catch {
+      throw new Error(`super-action trả về HTTP ${response.status}: ${raw.slice(0,200) || "Phản hồi không phải JSON"}`);
+    }
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || `super-action lỗi HTTP ${response.status}.`);
+    }
+    const rows = Array.isArray(result.shippers) ? result.shippers : [];
+    if ($("shipperCount")) $("shipperCount").textContent = result.total ?? rows.length;
+    $("shipperCaption").textContent = `${result.total ?? rows.length} tài khoản`;
+    $("shipperRows").innerHTML = rows.length ? rows.map(s=>`<tr><td><b>${escapeHtml(s.full_name||"Chưa có tên")}</b></td><td>${escapeHtml(s.phone||"—")}</td><td><span class="status ${s.is_active?"on":"off"}">${s.is_active?"Đang hoạt động":"Đã khóa"}</span></td></tr>`).join("") : '<tr><td colspan="3" class="empty">Chưa có shipper nào.</td></tr>';
+    $("adminNotice").textContent = "Danh sách shipper được tải trực tiếp từ Edge Function super-action.";
+  } catch (e) {
+    if ($("shipperCount")) $("shipperCount").textContent = "!";
+    $("shipperCaption").textContent = "Không tải được";
+    $("shipperRows").innerHTML = `<tr><td colspan="3" class="empty">${escapeHtml(e.message)}</td></tr>`;
+    $("adminNotice").textContent = "Không tải được dữ liệu shipper. Kiểm tra quyền Admin và Edge Function super-action.";
+  }
+}
+
+
+async function createShipperAccount(event) {
+  event.preventDefault();
+  if (currentProfile?.role !== "admin") return;
+
+  const button = $("createShipperBtn");
+  const message = $("createShipperMsg");
+  const payload = {
+    full_name: $("newShipperName").value.trim(),
+    phone: $("newShipperPhone").value.trim(),
+    email: $("newShipperEmail").value.trim(),
+    password: $("newShipperPassword").value,
+  };
+
+  if (payload.full_name.length < 2) {
+    showMessage(message, "Vui lòng nhập họ tên từ 2 ký tự.", "error");
+    return;
+  }
+  if (payload.password.length < 8) {
+    showMessage(message, "Mật khẩu ban đầu phải có ít nhất 8 ký tự.", "error");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Đang tạo tài khoản…";
+  message.className = "msg";
+
+  try {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session?.access_token) throw new Error("Phiên đăng nhập hết hạn. Hãy đăng nhập lại.");
+
+    const response = await fetch(CREATE_SHIPPER_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_ANON_KEY,
+        "Authorization": `Bearer ${session.access_token}`,
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const raw = await response.text();
+    let result;
+    try { result = JSON.parse(raw); }
+    catch { throw new Error(`API tạo Shipper trả về HTTP ${response.status}: ${raw.slice(0, 180) || "Không có phản hồi"}`); }
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || `Không thể tạo tài khoản (HTTP ${response.status}).`);
+    }
+
+    $("createShipperForm").reset();
+    showMessage(message, `Đã tạo tài khoản ${result.user?.full_name || payload.full_name} thành công. Shipper có thể đăng nhập bằng email và mật khẩu ban đầu đã cấp.`, "info");
+    await loadShippers();
+  } catch (error) {
+    showMessage(message, error.message || "Có lỗi khi tạo tài khoản Shipper.", "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "+ Tạo tài khoản";
+  }
+}
+
+function money(value) {
+  const n = Number(value || 0);
+  return new Intl.NumberFormat("vi-VN", {style:"currency",currency:"VND",maximumFractionDigits:0}).format(n);
+}
+function statusBadge(status) {
+  const safe = escapeHtml(status || "Chờ phân công");
+  const cls = status === "Đã giao" ? "on" : (status === "Đã hủy" ? "off" : "tag");
+  return `<span class="status ${cls}">${safe}</span>`;
+}
+async function fetchOrders() {
+  // Keep the customer tracking token out of the Shipper dashboard's normal query.
+  const columns = currentProfile?.role === "shipper"
+    ? "id,order_code,customer_name,phone,pickup_location,sender_name,sender_phone,address,product,quantity,delivery_fee,status,assigned_to,is_archived,cancellation_request_status,cancellation_review_note,created_at"
+    : "*";
+  const {data,error} = await sb.from("orders").select(columns).order("created_at",{ascending:false});
+  if (error) throw error;
+  return data || [];
+}
+async function loadAdminStats() {
+  try {
+    const orders = await fetchOrders();
+    if ($("adminTotalOrders")) $("adminTotalOrders").textContent = orders.length;
+    if ($("adminPending")) $("adminPending").textContent = orders.filter(o=>o.status === "Chờ phân công").length;
+    if ($("adminInProgress")) $("adminInProgress").textContent = orders.filter(o=>["Nhận đơn","Đã lấy hàng","Đang giao"].includes(o.status)).length;
+    if ($("adminCompleted")) $("adminCompleted").textContent = orders.filter(o=>o.status === "Đã giao").length;
+
+    const recentRows = $("adminRecentOrderRows");
+    if (recentRows) {
+      const recent = orders.slice(0, 6);
+      recentRows.innerHTML = recent.length ? recent.map(o => `<tr>
+        <td><b>${escapeHtml(o.order_code || o.id)}</b></td>
+        <td>${escapeHtml(o.customer_name || "—")}<br><span class="muted">SĐT nhận: ${escapeHtml(o.phone || "—")}</span><br><span class="muted">Giao: ${escapeHtml(o.address || "—")}</span></td>
+        <td><span class="muted">Điểm lấy:</span> ${escapeHtml(o.pickup_location || "—")}<br><span class="muted">Người gửi:</span> ${escapeHtml(o.sender_name || "—")}<br><span class="muted">SĐT gửi:</span> ${escapeHtml(o.sender_phone || "—")}</td>
+        <td>${escapeHtml(o.product || "—")} × ${escapeHtml(o.quantity ?? 1)}</td>
+        <td>${statusBadge(o.status)}</td>
+        <td>${o.assigned_to ? "Đã phân công" : "Chưa phân công"}</td>
+      </tr>`).join("") : '<tr><td colspan="6" class="empty">Chưa có đơn hàng nào.</td></tr>';
+    }
+  } catch (e) {
+    ["adminTotalOrders","adminPending","adminInProgress","adminCompleted"].forEach(id=>{if($(id)) $(id).textContent="!";});
+    const recentRows = $("adminRecentOrderRows");
+    if (recentRows) recentRows.innerHTML = `<tr><td colspan="6" class="empty">${escapeHtml(e.message || "Không tải được đơn hàng.")}</td></tr>`;
+    console.error("Không tải được thống kê đơn hàng:",e);
+  }
+}
+async function callFunction(url, body) {
+  const {data:{session}} = await sb.auth.getSession();
+  if (!session?.access_token) throw new Error("Phiên đăng nhập hết hạn. Hãy đăng nhập lại.");
+  const response = await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":`Bearer ${session.access_token}`},body:JSON.stringify(body)});
+  const raw = await response.text();
+  let result;
+  try { result = JSON.parse(raw); } catch { throw new Error(`API HTTP ${response.status}: ${raw.slice(0,180)||"Phản hồi không hợp lệ"}`); }
+  if (!response.ok || !result.success) throw new Error(result.message || `Yêu cầu thất bại (HTTP ${response.status}).`);
+  return result;
+}
+function formatProofDate(value) {
+  if (!value) return "Chưa ghi nhận";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "Không xác định" : date.toLocaleString("vi-VN");
+}
+
+async function viewOrderProof(orderId, button) {
+  if (currentProfile?.role !== "admin") {
+    alert("Chỉ Admin mới được xem ảnh chứng từ.");
+    return;
+  }
+  const oldText = button?.textContent || "Xem ảnh";
+  if (button) { button.disabled = true; button.textContent = "Đang tải ảnh…"; }
+
+  try {
+    const { data: order, error } = await sb.from("orders")
+      .select("id,order_code,status,pickup_proof_path,pickup_proof_at,delivery_proof_path,delivery_proof_at,received_by_name,delivery_note,picked_up_at,delivered_at")
+      .eq("id", orderId).single();
+    if (error) throw error;
+
+    const proofItems = [
+      { title:"Ảnh xác nhận lấy hàng", path:order.pickup_proof_path, time:order.pickup_proof_at || order.picked_up_at },
+      { title:"Ảnh xác nhận giao hàng", path:order.delivery_proof_path, time:order.delivery_proof_at || order.delivered_at }
+    ];
+    for (const item of proofItems) {
+      item.url = null;
+      if (item.path) {
+        const { data, error: signedError } = await sb.storage
+          .from("delivery-proofs").createSignedUrl(item.path, 300);
+        if (signedError) throw signedError;
+        item.url = data?.signedUrl || null;
+        if (!item.url) throw new Error("Supabase không trả về signed URL cho ảnh chứng từ.");
+      }
+    }
+
+    const modal = $("proofModal");
+    if (!modal) throw new Error("Không tìm thấy khung xem ảnh. Hãy tải lại trang Admin.");
+    const imageCard = item => item.url
+      ? `<section class="proof-card"><h3>${item.title}</h3><img src="${escapeHtml(item.url)}" alt="${item.title}" loading="lazy"><p class="proof-meta">Thời gian: ${escapeHtml(formatProofDate(item.time))}</p><a class="proof-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Mở ảnh ở tab mới</a></section>`
+      : `<section class="proof-card"><h3>${item.title}</h3><div class="proof-empty">Chưa có ảnh được lưu cho mốc này.</div><p class="proof-meta">Thời gian: ${escapeHtml(formatProofDate(item.time))}</p></section>`;
+    modal.innerHTML = `<div class="proof-backdrop" data-close-proof></div><section class="proof-dialog" role="dialog" aria-modal="true" aria-labelledby="proofDialogTitle"><div class="proof-dialog-head"><div><h2 id="proofDialogTitle">Chứng từ đơn ${escapeHtml(order.order_code || order.id)}</h2><span class="muted">Trạng thái: ${escapeHtml(order.status || "—")}</span></div><button class="proof-close" type="button" data-close-proof>Đóng</button></div><div class="proof-grid">${proofItems.map(imageCard).join("")}</div><div class="proof-info"><b>Người nhận:</b> ${escapeHtml(order.received_by_name || "Chưa ghi nhận")}<br><b>Ghi chú giao hàng:</b> ${escapeHtml(order.delivery_note || "Không có")}</div></section>`;
+    modal.classList.remove("hidden");
+    modal.querySelectorAll("[data-close-proof]").forEach(el => el.addEventListener("click", () => {
+      modal.classList.add("hidden");
+      modal.innerHTML = "";
+    }));
+  } catch (error) {
+    alert(error.message || "Không tải được ảnh chứng từ. Kiểm tra Storage SELECT policy và quyền Admin.");
+  } finally {
+    if (button) { button.disabled = false; button.textContent = oldText; }
+  }
+}
+
+async function copyCustomerTrackingLink(orderCode, button) {
+  if (currentProfile?.role !== "admin") {
+    alert("Chỉ Admin mới được sao chép liên kết tra cứu.");
+    return;
+  }
+  const link = `${window.location.origin}${window.location.pathname}?track=${encodeURIComponent(orderCode)}`;
+  const oldText = button?.textContent || "Sao chép link";
+  if (button) { button.disabled = true; button.textContent = "Đang sao chép…"; }
+  try {
+    if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(link);
+    else window.prompt("Sao chép liên kết tra cứu:", link);
+    if (button) button.textContent = "Đã sao chép";
+  } catch (error) {
+    window.prompt("Không thể tự sao chép. Hãy sao chép liên kết này:", link);
+    if (button) button.textContent = "Sao chép lại";
+  } finally {
+    if (button) {
+      button.disabled = false;
+      window.setTimeout(() => { if (button.isConnected) button.textContent = oldText; }, 1800);
+    }
+  }
+}
+
+async function renderAdminOrders(page="orders") {
+  const history = page === "history";
+  const archivedPage = page === "archive";
+  const title = archivedPage ? "Đơn hàng lưu trữ" : history ? "Lịch sử giao hàng" : "Quản lý đơn hàng";
+  const description = archivedPage
+    ? "Các đơn đã giao được Admin lưu trữ. Dữ liệu vẫn được giữ để đối soát."
+    : history
+      ? "Theo dõi các đơn đã giao, bao gồm cả đơn đã lưu trữ."
+      : "Tạo đơn mới, phân công và theo dõi các đơn đang hoạt động.";
+
+  $("mainContent").innerHTML = `<div class="head"><div><h1>${title}</h1><p>${description}</p></div><button class="refresh" id="ordersRefresh">↻ Làm mới</button></div>
+  ${!history && !archivedPage ? `<section class="panel"><div class="panelhead"><h3>Tạo đơn hàng</h3><span>Nhập thông tin người nhận</span></div><form id="createOrderForm" style="padding:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px"><div><label for="orderCustomer">Tên khách hàng</label><input id="orderCustomer" required maxlength="100" placeholder="Nguyễn Văn A"></div><div><label for="orderPhone">Số điện thoại</label><input id="orderPhone" required maxlength="20" placeholder="09xxxxxxxx"></div><div style="grid-column:1/-1"><label for="orderPickupLocation">Chỗ lấy hàng</label><input id="orderPickupLocation" required maxlength="300" placeholder="Địa chỉ lấy hàng / kho / quán gửi"></div><div><label for="orderSenderName">Người gửi hàng / Quán gửi hàng</label><input id="orderSenderName" required maxlength="150" placeholder="Tên người gửi hoặc cửa hàng"></div><div><label for="orderSenderPhone">Số điện thoại người gửi</label><input id="orderSenderPhone" type="tel" required maxlength="30" placeholder="Số điện thoại người gửi"></div><div style="grid-column:1/-1"><label for="orderAddress">Địa chỉ giao hàng</label><input id="orderAddress" required maxlength="250" placeholder="Địa chỉ nhận hàng"></div><div><label for="orderProduct">Sản phẩm</label><input id="orderProduct" required maxlength="150" placeholder="Tên hàng hóa"></div><div><label for="orderQuantity">Số lượng</label><input id="orderQuantity" type="number" min="1" max="9999" value="1" required></div><div><label for="orderFee">Phí giao hàng (VNĐ)</label><input id="orderFee" type="number" min="0" step="1000" value="0" required></div><div style="display:flex;align-items:end"><button class="primary" id="createOrderBtn" type="submit" style="width:100%">＋ Tạo đơn hàng</button></div><div id="createOrderMsg" class="msg" style="grid-column:1/-1"></div></form></section>` : ""}
+  <section class="panel"><div class="panelhead"><h3>${archivedPage ? "Đơn đã lưu trữ" : history ? "Tất cả đơn đã giao" : "Danh sách đơn hàng đang hoạt động"}</h3><span id="ordersCaption">Đang tải…</span></div><div class="tablewrap"><table style="min-width:1200px"><thead><tr><th>MÃ ĐƠN</th><th>KHÁCH HÀNG</th><th>LẤY HÀNG / NGƯỜI GỬI</th><th>SẢN PHẨM</th><th>PHÍ GIAO</th><th>TRẠNG THÁI</th><th>SHIPPER</th><th>CHỨNG TỪ</th><th>LINK KHÁCH</th><th>THAO TÁC</th></tr></thead><tbody id="ordersRows" data-page="${page}"><tr><td colspan="10" class="empty">Đang tải đơn hàng…</td></tr></tbody></table></div></section><div class="notice" id="ordersNotice">Ảnh chứng từ được mở bằng liên kết tạm thời và chỉ Admin đã xác thực mới có thể xem.</div><div id="proofModal" class="proof-modal hidden"></div>`;
+
+  $("ordersRefresh").addEventListener("click", () => renderAdminOrders(page));
+  if (!history && !archivedPage) $("createOrderForm").addEventListener("submit", createOrderFromForm);
+
+  try {
+    const [orders, shipperResult] = await Promise.all([fetchOrders(), fetchShippersForAssignment()]);
+    let visible;
+    if (archivedPage) visible = orders.filter(o => o.is_archived === true);
+    else if (history) visible = orders.filter(o => o.status === "Đã giao");
+    else visible = orders.filter(o => o.is_archived !== true && o.status !== "Đã hủy");
+
+    $("ordersCaption").textContent = `${visible.length} đơn hàng`;
+
+    $("ordersRows").innerHTML = visible.length ? visible.map(o => {
+      const shipperName = shipperResult.find(s => s.user_id === o.assigned_to)?.full_name || (o.assigned_to ? "Đã phân công" : "Chưa phân công");
+      let actionControl = `<span class="muted">—</span>`;
+
+      if (archivedPage) {
+        actionControl = `<button class="secondary" type="button" data-restore-order="${escapeHtml(o.id)}" data-order-code="${escapeHtml(o.order_code || o.id)}">Khôi phục</button>`;
+      } else if (o.status === "Đã giao" && o.is_archived !== true) {
+        actionControl = `<button class="secondary" type="button" data-archive-order="${escapeHtml(o.id)}" data-order-code="${escapeHtml(o.order_code || o.id)}">Lưu trữ</button>`;
+      } else if (!history) {
+        actionControl = `<div style="display:flex;gap:6px;min-width:270px;align-items:center;flex-wrap:wrap"><select id="assign-${escapeHtml(o.id)}" aria-label="Chọn shipper"><option value="">Chọn shipper…</option>${shipperResult.map(s => `<option value="${escapeHtml(s.user_id)}" ${o.assigned_to === s.user_id ? "selected" : ""}>${escapeHtml(s.full_name || "Shipper")}</option>`).join("")}</select><button class="secondary" type="button" data-assign="${escapeHtml(o.id)}">Giao</button><button class="warning-btn" type="button" data-admin-cancel="${escapeHtml(o.id)}" data-order-code="${escapeHtml(o.order_code || o.id)}">Hủy đơn</button></div>`;
+      }
+
+      return `<tr>
+        <td><b>${escapeHtml(o.order_code || o.id)}</b></td>
+        <td>${escapeHtml(o.customer_name || "—")}<br><span class="muted">SĐT nhận: ${escapeHtml(o.phone || "—")}</span><br><span class="muted">Giao: ${escapeHtml(o.address || "—")}</span></td>
+        <td><span class="muted">Điểm lấy:</span> ${escapeHtml(o.pickup_location || "—")}<br><span class="muted">Người gửi:</span> ${escapeHtml(o.sender_name || "—")}<br><span class="muted">SĐT gửi:</span> ${escapeHtml(o.sender_phone || "—")}</td>
+        <td>${escapeHtml(o.product || "—")} × ${escapeHtml(o.quantity ?? 1)}</td>
+        <td>${money(Number(o.delivery_fee || 0))}</td>
+        <td>${statusBadge(o.status)}</td>
+        <td>${escapeHtml(shipperName)}</td>
+        <td>${o.pickup_proof_path || o.delivery_proof_path ? `<button class="secondary" type="button" data-view-proofs="${escapeHtml(o.id)}">Xem ảnh</button>` : '<span class="muted">Chưa có ảnh</span>'}</td>
+        <td>${o.order_code ? `<button class="secondary" type="button" data-copy-tracking="${escapeHtml(o.order_code)}">Sao chép link</button>` : '<span class="muted">Không có mã đơn</span>'}</td>
+        <td>${actionControl}</td>
+      </tr>`;
+    }).join("") : `<tr><td colspan="10" class="empty">${archivedPage ? "Chưa có đơn nào được lưu trữ." : history ? "Chưa có đơn đã giao." : "Chưa có đơn hàng nào."}</td></tr>`;
+
+    document.querySelectorAll("[data-view-proofs]").forEach(btn => btn.addEventListener("click", () => viewOrderProof(btn.dataset.viewProofs, btn)));
+    document.querySelectorAll("[data-copy-tracking]").forEach(btn => btn.addEventListener("click", () => copyCustomerTrackingLink(btn.dataset.copyTracking, btn)));
+    document.querySelectorAll("[data-assign]").forEach(btn => btn.addEventListener("click", () => assignOrder(btn.dataset.assign)));
+    document.querySelectorAll("[data-admin-cancel]").forEach(btn => btn.addEventListener("click", () => adminCancelOrder(btn.dataset.adminCancel, btn.dataset.orderCode, btn)));
+    document.querySelectorAll("[data-archive-order]").forEach(btn => btn.addEventListener("click", () => setOrderArchived(btn.dataset.archiveOrder, btn.dataset.orderCode, true, btn)));
+    document.querySelectorAll("[data-restore-order]").forEach(btn => btn.addEventListener("click", () => setOrderArchived(btn.dataset.restoreOrder, btn.dataset.orderCode, false, btn)));
+
+    $("ordersNotice").textContent = archivedPage
+      ? "Đơn được lưu trữ không bị xóa. Có thể khôi phục để đưa đơn về danh sách quản lý chính."
+      : history
+        ? "Lịch sử giao hàng vẫn hiển thị cả đơn đã lưu trữ để phục vụ đối soát."
+        : "Chỉ đơn đã giao mới có nút Lưu trữ. Lưu trữ không xóa dữ liệu và không làm mất lịch sử của Shipper.";
+  } catch (e) {
+    $("ordersCaption").textContent = "Không tải được";
+    $("ordersRows").innerHTML = `<tr><td colspan="10" class="empty">${escapeHtml(e.message)}</td></tr>`;
+    $("ordersNotice").textContent = "Kiểm tra quyền đọc bảng orders (RLS), kết nối mạng và Edge Function super-action.";
+  }
+}
+
+async function fetchShippersForAssignment() {
+  const result = await callFunction(LIST_SHIPPER_URL,{});
+  return Array.isArray(result.shippers)?result.shippers.filter(s=>s.is_active):[];
+}
+async function createOrderFromForm(event) {
+  event.preventDefault();
+  const btn=$("createOrderBtn"), msg=$("createOrderMsg");
+  btn.disabled=true; btn.textContent="Đang tạo…"; msg.className="msg";
+  const payload={customer_name:$("orderCustomer").value.trim(),phone:$("orderPhone").value.trim(),pickup_location:$("orderPickupLocation").value.trim(),sender_name:$("orderSenderName").value.trim(),sender_phone:$("orderSenderPhone").value.trim(),address:$("orderAddress").value.trim(),product:$("orderProduct").value.trim(),quantity:Number($("orderQuantity").value),delivery_fee:Number($("orderFee").value)};
+  try {
+    const result=await callFunction(CREATE_ORDER_URL,payload);
+    showMessage(msg,`Tạo đơn thành công: ${result.order?.order_code||result.order?.id||"Đã ghi nhận"}.`,"info");
+    $("createOrderForm").reset(); $("orderQuantity").value=1; $("orderFee").value=0;
+    await renderAdminOrders("orders");
+  } catch(e) { showMessage(msg,e.message||"Không tạo được đơn hàng.","error"); }
+  finally { if($("createOrderBtn")){ $("createOrderBtn").disabled=false; $("createOrderBtn").textContent="＋ Tạo đơn hàng"; } }
+}
+async function setOrderArchived(orderId, orderCode, archived, button) {
+  if (currentProfile?.role !== "admin") {
+    alert("Chỉ Admin mới được lưu trữ hoặc khôi phục đơn hàng.");
+    return;
+  }
+
+  const verb = archived ? "lưu trữ" : "khôi phục";
+  const confirmed = window.confirm(
+    `${archived ? "Lưu trữ" : "Khôi phục"} đơn ${orderCode || orderId}?\\n\\nDữ liệu đơn hàng vẫn được giữ trong Supabase và lịch sử giao hàng.`
+  );
+  if (!confirmed) return;
+
+  const oldText = button?.textContent || (archived ? "Lưu trữ" : "Khôi phục");
+  if (button) {
+    button.disabled = true;
+    button.textContent = archived ? "Đang lưu…" : "Đang khôi phục…";
+  }
+
+  try {
+    await callFunction(ARCHIVE_ORDER_URL, {
+      order_id: orderId,
+      action: archived ? "archive" : "restore"
+    });
+    await renderAdminOrders(archived ? "orders" : "archive");
+    await loadAdminStats();
+  } catch (error) {
+    if (button) {
+      button.disabled = false;
+      button.textContent = oldText;
+    }
+    alert(error.message || `Không thể ${verb} đơn hàng.`);
+  }
+}
+
+async function adminCancelOrder(orderId, orderCode, button) {
+  if (currentProfile?.role !== "admin") return;
+  const reason = window.prompt(`Nhập lý do Admin hủy đơn ${orderCode || orderId}:`);
+  if (reason === null) return;
+  if (reason.trim().length < 5) {
+    alert("Lý do hủy phải có ít nhất 5 ký tự.");
+    return;
+  }
+  if (!window.confirm(`Xác nhận hủy đơn ${orderCode || orderId}? Đơn sẽ chuyển sang mục Đơn hàng đã hủy.`)) return;
+  const oldText = button?.textContent || "Hủy đơn";
+  if (button) { button.disabled = true; button.textContent = "Đang hủy…"; }
+  try {
+    await callFunction(ORDER_CANCELLATION_URL, {
+      action: "admin_cancel",
+      order_id: orderId,
+      reason: reason.trim()
+    });
+    await renderAdminOrders("orders");
+    await loadAdminStats();
+  } catch (error) {
+    if (button) { button.disabled = false; button.textContent = oldText; }
+    alert(error.message || "Không thể hủy đơn hàng.");
+  }
+}
+
+async function reviewCancellationRequest(orderId, decision, button) {
+  if (currentProfile?.role !== "admin") return;
+  const decisionLabel = decision === "approve" ? "duyệt hủy" : "từ chối yêu cầu hủy";
+  const reviewNote = window.prompt(`Ghi chú khi ${decisionLabel} (có thể để trống):`, decision === "approve" ? "Đã kiểm tra và đồng ý hủy đơn." : "Yêu cầu hủy chưa được chấp thuận.");
+  if (reviewNote === null) return;
+  const oldText = button?.textContent || (decision === "approve" ? "Duyệt hủy" : "Từ chối");
+  if (button) { button.disabled = true; button.textContent = "Đang xử lý…"; }
+  try {
+    await callFunction(ORDER_CANCELLATION_URL, {
+      action: "review_request",
+      order_id: orderId,
+      decision,
+      review_note: reviewNote.trim()
+    });
+    await renderAdminPage("cancellation-requests");
+    await loadAdminStats();
+  } catch (error) {
+    if (button) { button.disabled = false; button.textContent = oldText; }
+    alert(error.message || "Không thể xử lý yêu cầu hủy.");
+  }
+}
+
+async function permanentlyDeleteCancelledOrder(orderId, orderCode, button) {
+  if (currentProfile?.role !== "admin") return;
+  const exactCode = String(orderCode || orderId);
+  if (!window.confirm(`XÓA VĨNH VIỄN đơn ${exactCode}?
+
+Thao tác này không thể hoàn tác và sẽ xóa đơn khỏi cơ sở dữ liệu.`)) return;
+  const typedCode = window.prompt(`Nhập chính xác mã đơn để xác nhận xóa:
+${exactCode}`);
+  if (typedCode === null) return;
+  if (typedCode !== exactCode) {
+    alert("Mã đơn không khớp. Đã hủy thao tác xóa.");
+    return;
+  }
+  const oldText = button?.textContent || "Xóa vĩnh viễn";
+  if (button) { button.disabled = true; button.textContent = "Đang xóa…"; }
+  try {
+    await callFunction(ORDER_CANCELLATION_URL, {
+      action: "delete_cancelled",
+      order_id: orderId,
+      confirm_order_code: typedCode
+    });
+    await renderAdminPage("cancelled");
+    await loadAdminStats();
+  } catch (error) {
+    if (button) { button.disabled = false; button.textContent = oldText; }
+    alert(error.message || "Không thể xóa đơn đã hủy.");
+  }
+}
+
+async function renderAdminCancellationPage(page) {
+  const isRequests = page === "cancellation-requests";
+  const heading = isRequests ? "Yêu cầu hủy đơn" : "Đơn hàng đã hủy";
+  const description = isRequests
+    ? "Xem lý do từ Shipper và duyệt hoặc từ chối yêu cầu."
+    : "Các đơn đã hủy vẫn được lưu trong hệ thống cho đến khi Admin xóa vĩnh viễn.";
+  $("mainContent").innerHTML = `<div class="head"><div><h1>${heading}</h1><p>${description}</p></div><button class="refresh" id="cancellationRefresh" type="button">↻ Làm mới</button></div>
+    <section class="panel"><div class="panelhead"><h3>${isRequests ? "Yêu cầu đang chờ duyệt" : "Danh sách đơn đã hủy"}</h3><span id="cancellationCaption">Đang tải…</span></div>
+    <div class="tablewrap"><table style="min-width:${isRequests ? "1050px" : "1000px"}"><thead><tr>${isRequests
+      ? "<th>MÃ ĐƠN / KHÁCH HÀNG</th><th>LÝ DO HỦY</th><th>NGƯỜI YÊU CẦU</th><th>THỜI GIAN</th><th>THAO TÁC</th>"
+      : "<th>MÃ ĐƠN / KHÁCH HÀNG</th><th>LÝ DO HỦY</th><th>NGUỒN HỦY</th><th>THỜI GIAN</th><th>THAO TÁC</th>"}</tr></thead><tbody id="cancellationRows"><tr><td colspan="5" class="empty">Đang tải…</td></tr></tbody></table></div></section>
+    <div class="notice" id="cancellationNotice">${isRequests ? "Chỉ các yêu cầu đang chờ Admin xử lý được hiển thị ở đây." : "Xóa vĩnh viễn chỉ áp dụng với đơn có trạng thái Đã hủy. Hệ thống yêu cầu nhập đúng mã đơn để xác nhận."}</div>`;
+  $("cancellationRefresh").addEventListener("click", () => renderAdminPage(page));
+  try {
+    const [orders, shipperResult] = await Promise.all([fetchOrders(), fetchShippersForAssignment()]);
+    const visible = isRequests
+      ? orders.filter(o => o.cancellation_request_status === "pending")
+      : orders.filter(o => o.status === "Đã hủy");
+    $("cancellationCaption").textContent = `${visible.length} ${isRequests ? "yêu cầu" : "đơn hàng"}`;
+    $("cancellationRows").innerHTML = visible.length ? visible.map(o => {
+      const code = o.order_code || o.id;
+      const customer = `${escapeHtml(o.customer_name || "—")}<br><span class="muted">${escapeHtml(o.phone || "—")}</span>`;
+      const reason = escapeHtml(o.cancellation_reason || "Không có lý do được lưu.");
+      if (isRequests) {
+        const requester = shipperResult.find(x => x.user_id === o.cancellation_requested_by)?.full_name || "Shipper";
+        return `<tr><td><b>${escapeHtml(code)}</b><br>${customer}<br>${statusBadge(o.status)}</td>
+          <td style="min-width:230px;white-space:normal">${reason}</td>
+          <td>${escapeHtml(requester)}</td>
+          <td>${escapeHtml(o.cancellation_requested_at ? new Date(o.cancellation_requested_at).toLocaleString("vi-VN") : "—")}</td>
+          <td><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="success-btn" type="button" data-review-cancel="approve" data-order-id="${escapeHtml(o.id)}">Duyệt hủy</button><button class="warning-btn" type="button" data-review-cancel="reject" data-order-id="${escapeHtml(o.id)}">Từ chối</button></div></td></tr>`;
+      }
+      const source = o.cancellation_source === "shipper_request" ? "Shipper yêu cầu" : o.cancellation_source === "admin_direct" ? "Admin hủy trực tiếp" : escapeHtml(o.cancellation_source || "—");
+      return `<tr><td><b>${escapeHtml(code)}</b><br>${customer}</td>
+        <td style="min-width:230px;white-space:normal">${reason}</td>
+        <td>${source}</td>
+        <td>${escapeHtml(o.cancelled_at ? new Date(o.cancelled_at).toLocaleString("vi-VN") : "—")}</td>
+        <td><button class="delete-btn" type="button" data-delete-cancelled="${escapeHtml(o.id)}" data-order-code="${escapeHtml(code)}">Xóa vĩnh viễn</button></td></tr>`;
+    }).join("") : `<tr><td colspan="5" class="empty">${isRequests ? "Không có yêu cầu hủy nào đang chờ duyệt." : "Chưa có đơn hàng nào bị hủy."}</td></tr>`;
+    document.querySelectorAll("[data-review-cancel]").forEach(button => button.addEventListener("click", () => reviewCancellationRequest(button.dataset.orderId, button.dataset.reviewCancel, button)));
+    document.querySelectorAll("[data-delete-cancelled]").forEach(button => button.addEventListener("click", () => permanentlyDeleteCancelledOrder(button.dataset.deleteCancelled, button.dataset.orderCode, button)));
+  } catch (error) {
+    $("cancellationCaption").textContent = "Không tải được";
+    $("cancellationRows").innerHTML = `<tr><td colspan="5" class="empty">${escapeHtml(error.message || "Không tải được dữ liệu.")}</td></tr>`;
+    $("cancellationNotice").textContent = "Kiểm tra quyền đọc bảng orders, RLS và Edge Function order-cancellation.";
+  }
+}
+
+async function assignOrder(orderId) {
+  const select=$(`assign-${orderId}`);
+  if (!select?.value) { alert("Hãy chọn shipper trước khi phân công."); return; }
+  try {
+    await callFunction(ASSIGN_ORDER_URL,{order_id:orderId,shipper_id:select.value});
+    await renderAdminOrders("orders");
+    await loadAdminStats();
+  } catch(e) { alert(e.message||"Không phân công được đơn hàng."); }
+}
+function nextShipperAction(order) {
+  if (order.status === "Chờ phân công") return { label: "Nhận vận chuyển", kind: "accept" };
+  if (order.status === "Nhận đơn") return { label: "Đã lấy hàng", kind: "status", status: "Đã lấy hàng" };
+  if (order.status === "Đã lấy hàng") return { label: "Bắt đầu giao", kind: "status", status: "Đang giao" };
+  if (order.status === "Đang giao") return { label: "Hoàn thành giao", kind: "status", status: "Đã giao" };
+  return null;
+}
+
+async function chooseProofImage() {
+  return new Promise(resolve => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/jpeg,image/png,image/webp";
+    input.onchange = () => resolve(input.files?.[0] || null);
+    input.click();
+  });
+}
+
+async function uploadDeliveryProof(file, orderId) {
+  if (!file) throw new Error("Chưa chọn ảnh xác nhận.");
+
+  const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+  if (!allowedTypes.includes(file.type)) {
+    throw new Error("Chỉ chấp nhận ảnh JPG, PNG hoặc WebP.");
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    throw new Error("Ảnh không được vượt quá 5 MB.");
+  }
+  if (!currentProfile?.id || currentProfile.role !== "shipper") {
+    throw new Error("Không xác định được tài khoản Shipper.");
+  }
+
+  const extension = {
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp"
+  }[file.type];
+
+  const path = `${currentProfile.id}/${orderId}/${Date.now()}-${crypto.randomUUID()}.${extension}`;
+  const { data, error } = await sb.storage
+    .from("delivery-proofs")
+    .upload(path, file, {
+      contentType: file.type,
+      upsert: false
+    });
+
+  if (error) throw error;
+  return data.path;
+}
+
+async function handleShipperOrderAction(button) {
+  const orderId = button.dataset.orderId;
+  const action = button.dataset.shipperAction;
+  const status = button.dataset.status;
+  const oldText = button.textContent;
+  button.disabled = true;
+  button.textContent = "Đang xử lý…";
+
+  try {
+    if (action === "accept") {
+      await callFunction(ACCEPT_ORDER_URL, { order_id: orderId });
+
+    } else if (action === "status" && status === "Đã lấy hàng") {
+      const file = await chooseProofImage();
+      if (!file) throw new Error("Bạn chưa chọn ảnh lấy hàng.");
+
+      const path = await uploadDeliveryProof(file, orderId);
+      await callFunction(DELIVERY_OPS_URL, {
+        order_id: orderId,
+        action: "pickup",
+        pickup_proof_path: path
+      });
+
+    } else if (action === "status" && status === "Đang giao") {
+      await callFunction(DELIVERY_OPS_URL, {
+        order_id: orderId,
+        action: "start_delivery"
+      });
+
+    } else if (action === "status" && status === "Đã giao") {
+      const recipient = window.prompt("Nhập tên người nhận hàng:");
+      if (recipient === null) throw new Error("Bạn đã hủy thao tác.");
+      if (recipient.trim().length < 2 || recipient.trim().length > 120) {
+        throw new Error("Tên người nhận phải có từ 2 đến 120 ký tự.");
+      }
+
+      const note = window.prompt("Ghi chú giao hàng (có thể để trống):");
+      if (note === null) throw new Error("Bạn đã hủy thao tác.");
+      if (note.trim().length > 500) throw new Error("Ghi chú không được vượt quá 500 ký tự.");
+
+      const file = await chooseProofImage();
+      if (!file) throw new Error("Bạn chưa chọn ảnh giao hàng.");
+
+      const path = await uploadDeliveryProof(file, orderId);
+      await callFunction(DELIVERY_OPS_URL, {
+        order_id: orderId,
+        action: "complete",
+        delivery_proof_path: path,
+        received_by_name: recipient.trim(),
+        delivery_note: note.trim()
+      });
+
+    } else if (action === "request-cancel") {
+      const reason = window.prompt("Nhập lý do yêu cầu hủy đơn (tối thiểu 5 ký tự):");
+      if (reason === null) throw new Error("Bạn đã hủy thao tác.");
+      if (reason.trim().length < 5) {
+        throw new Error("Lý do hủy phải có ít nhất 5 ký tự.");
+      }
+      await callFunction(ORDER_CANCELLATION_URL, {
+        action: "request_cancel",
+        order_id: orderId,
+        reason: reason.trim()
+      });
+
+    } else {
+      throw new Error("Thao tác không hợp lệ.");
+    }
+
+    await renderShipperOrders("orders");
+  } catch (error) {
+    button.disabled = false;
+    button.textContent = oldText;
+    alert(error.message || "Không cập nhật được đơn hàng.");
+  }
+}
+
+async function renderShipperOrders(page="orders") {
+  const history = page === "history";
+  $("mainContent").innerHTML = `<div class="head"><div><h1>${history?"Lịch sử giao hàng":"Đơn hàng của tôi"}</h1><p>${history?"Các đơn đã hoàn tất.":"Các đơn được phân công cho tài khoản của bạn."}</p></div><button class="refresh" id="shipperRefresh">↻ Làm mới</button></div><section class="panel"><div class="panelhead"><h3>${history?"Đơn đã giao":"Đơn được phân công"}</h3><span id="myOrdersCaption">Đang tải…</span></div><div class="tablewrap"><table style="min-width:1120px"><thead><tr><th>MÃ ĐƠN</th><th>KHÁCH HÀNG</th><th>ĐIỂM LẤY / NGƯỜI GỬI</th><th>ĐỊA CHỈ GIAO</th><th>SẢN PHẨM</th><th>PHÍ GIAO</th><th>TRẠNG THÁI</th>${history?"":"<th>THAO TÁC</th>"}</tr></thead><tbody id="myOrdersRows"><tr><td colspan="${history?7:8}" class="empty">Đang tải…</td></tr></tbody></table></div></section><div class="notice" id="myOrdersNotice">Đơn hàng được lọc theo tài khoản đang đăng nhập.</div>`;
+  $("shipperRefresh").addEventListener("click",()=>renderShipperOrders(page));
+  try {
+    const orders = await fetchOrders();
+    const mine = orders.filter(o => o.assigned_to === currentProfile.id);
+    const visible = history
+      ? mine.filter(o => o.status === "Đã giao")
+      : mine.filter(o => o.status !== "Đã giao" && o.status !== "Đã hủy");
+    $("myOrdersCaption").textContent = `${visible.length} đơn hàng`;
+    $("myOrdersRows").innerHTML = visible.length ? visible.map(o => {
+      const requestPending = o.cancellation_request_status === "pending";
+      const next = history || requestPending ? null : nextShipperAction(o);
+      const controls = [];
+      if (requestPending) {
+        controls.push('<span class="status off">Chờ Admin duyệt hủy</span>');
+      } else if (next) {
+        controls.push(`<button class="action-btn" type="button" data-shipper-action="${next.kind}" data-order-id="${escapeHtml(o.id)}" ${next.status ? `data-status="${escapeHtml(next.status)}"` : ""}>${next.label}</button>`);
+      }
+      if (!history && o.status === "Đang giao" && !requestPending) {
+        controls.push(`<button class="warning-btn" type="button" data-shipper-action="request-cancel" data-order-id="${escapeHtml(o.id)}">Yêu cầu hủy</button>`);
+      }
+      if (!history && o.cancellation_request_status === "rejected" && o.cancellation_review_note) {
+        controls.push(`<span class="muted" style="font-size:11px;white-space:normal">Admin từ chối: ${escapeHtml(o.cancellation_review_note)}</span>`);
+      }
+      const actionCell = history ? "" : `<td class="action-cell"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${controls.join("") || '<span class="muted">Không có thao tác</span>'}</div></td>`;
+      return `<tr><td><b>${escapeHtml(o.order_code||o.id)}</b></td><td>${escapeHtml(o.customer_name || "—")}<br><span class="muted">SĐT nhận: ${escapeHtml(o.phone || "—")}</span></td><td><span class="muted">Điểm lấy:</span> ${escapeHtml(o.pickup_location || "—")}<br><span class="muted">Người gửi:</span> ${escapeHtml(o.sender_name || "—")}<br><span class="muted">SĐT gửi:</span> ${escapeHtml(o.sender_phone || "—")}</td><td>${escapeHtml(o.address || "—")}</td><td>${escapeHtml(o.product || "—")} × ${escapeHtml(o.quantity ?? 1)}</td><td>${money(o.delivery_fee)}</td><td>${statusBadge(o.status)}</td>${actionCell}</tr>`;
+    }).join("") : `<tr><td colspan="${history?7:8}" class="empty">${history?"Chưa có đơn đã giao.":"Chưa có đơn nào được phân công cho bạn."}</td></tr>`;
+    document.querySelectorAll("[data-shipper-action]").forEach(button => {
+      button.addEventListener("click", () => handleShipperOrderAction(button));
+    });
+    $("myOrdersNotice").textContent = history
+      ? "Đây là các đơn đã giao thành công."
+      : "Chỉ được gửi yêu cầu hủy khi đơn ở trạng thái Đang giao. Trong lúc chờ Admin duyệt, Shipper không thể cập nhật tiến độ đơn đó.";
+  } catch (e) {
+    $("myOrdersCaption").textContent = "Không tải được";
+    $("myOrdersRows").innerHTML = `<tr><td colspan="${history?7:8}" class="empty">${escapeHtml(e.message)}</td></tr>`;
+    $("myOrdersNotice").textContent = "Không thể tải đơn. Kiểm tra policy SELECT Shipper read assigned orders và quan hệ assigned_to.";
+  }
+}
+
+function renderAdminPage(page="overview") {
+  if (page === "shippers") {
+    $("mainContent").innerHTML = `<div class="head"><div><h1>Quản lý shipper</h1><p>Tạo tài khoản mới và quản lý danh sách nhân viên giao hàng.</p></div><button class="refresh" id="adminRefresh" type="button">↻ Làm mới</button></div>
+    <section class="panel">
+      <div class="panelhead"><h3>Tạo tài khoản Shipper</h3><span>Chỉ Admin được phép</span></div>
+      <form id="createShipperForm" style="padding:18px 19px">
+        <div class="create-shipper-grid">
+          <div><label for="newShipperName">Họ và tên</label><input id="newShipperName" maxlength="80" autocomplete="name" required placeholder="Nguyễn Văn A"></div>
+          <div><label for="newShipperPhone">Số điện thoại</label><input id="newShipperPhone" type="tel" maxlength="20" autocomplete="tel" required placeholder="09xxxxxxxx"></div>
+          <div><label for="newShipperEmail">Email đăng nhập</label><input id="newShipperEmail" type="email" maxlength="254" autocomplete="email" required placeholder="shipper@example.com"></div>
+          <div><label for="newShipperPassword">Mật khẩu ban đầu</label><input id="newShipperPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password" required placeholder="Tối thiểu 8 ký tự"></div>
+        </div>
+        <div class="create-shipper-actions"><button class="primary" id="createShipperBtn" type="submit">+ Tạo tài khoản</button><span class="muted" style="font-size:12px">Tài khoản sẽ được kích hoạt ngay sau khi tạo.</span></div>
+        <div id="createShipperMsg" class="msg" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+    <section class="panel"><div class="panelhead"><h3>Danh sách shipper</h3><span id="shipperCaption">Đang tải…</span></div><div class="tablewrap"><table><thead><tr><th>HỌ TÊN</th><th>SỐ ĐIỆN THOẠI</th><th>TRẠNG THÁI</th></tr></thead><tbody id="shipperRows"><tr><td colspan="3" class="empty">Đang tải…</td></tr></tbody></table></div></section>
+    <div class="notice" id="adminNotice">Đang tải dữ liệu…</div>`;
+    $("adminRefresh").addEventListener("click",loadShippers);
+    $("createShipperForm").addEventListener("submit", createShipperAccount);
+    loadShippers(); return;
+  }
+  if (page === "orders" || page === "history" || page === "archive") {
+    renderAdminOrders(page); return;
+  }
+  if (page === "cancellation-requests" || page === "cancelled") {
+    renderAdminCancellationPage(page); return;
+  }
+  $("mainContent").innerHTML = `<div class="head"><div><h1>Tổng quan</h1><p>Chào mừng trở lại hệ thống quản trị NTDX EXPRESS.</p></div><button class="refresh" id="adminRefresh">↻ Làm mới</button></div>
+  <div class="stats">
+    <article class="stat"><div class="statlabel">TỔNG ĐƠN HÀNG</div><div class="value" id="adminTotalOrders">—</div><div class="note">Tổng đơn trong hệ thống</div></article>
+    <article class="stat"><div class="statlabel">CHỜ PHÂN CÔNG</div><div class="value" id="adminPending">—</div><div class="note">Đơn chưa giao cho shipper</div></article>
+    <article class="stat"><div class="statlabel">ĐANG VẬN CHUYỂN</div><div class="value" id="adminInProgress">—</div><div class="note">Đã nhận, lấy hàng hoặc đang giao</div></article>
+    <article class="stat"><div class="statlabel">ĐÃ HOÀN THÀNH</div><div class="value" id="adminCompleted">—</div><div class="note">Đã giao thành công</div></article>
+  </div>
+  <section class="panel">
+    <div class="panelhead"><h3>Đơn hàng mới nhất</h3><span>6 đơn gần nhất</span></div>
+    <div class="tablewrap"><table style="min-width:780px">
+      <thead><tr><th>MÃ ĐƠN</th><th>KHÁCH HÀNG</th><th>SẢN PHẨM</th><th>TRẠNG THÁI</th><th>PHÂN CÔNG</th></tr></thead>
+      <tbody id="adminRecentOrderRows"><tr><td colspan="5" class="empty">Đang tải đơn hàng…</td></tr></tbody>
+    </table></div>
+  </section>
+  <section class="panel">
+    <div class="panelhead"><h3>Danh sách shipper</h3><span id="shipperCaption">Đang tải…</span></div>
+    <div class="tablewrap"><table><thead><tr><th>HỌ TÊN</th><th>SỐ ĐIỆN THOẠI</th><th>TRẠNG THÁI</th></tr></thead><tbody id="shipperRows"><tr><td colspan="3" class="empty">Đang tải…</td></tr></tbody></table></div>
+  </section>
+  <div class="notice" id="adminNotice">Đang tải dữ liệu…</div>`;
+  $("adminRefresh").addEventListener("click",()=>{loadShippers();loadAdminStats();});
+  loadShippers();
+  loadAdminStats();
+}
+function renderShipperPage(page="overview") {
+  const name = escapeHtml(currentProfile?.full_name || "Shipper");
+  if (page === "orders" || page === "history") {
+    renderShipperOrders(page);
+    return;
+  }
+
+  $("mainContent").innerHTML = `<div class="head"><div><h1>Bảng điều khiển</h1><p>Khu vực làm việc dành cho nhân viên giao hàng.</p></div><span class="tag">SHIPPER</span></div>
+  <section class="welcome">
+    <h2 id="shipperGreeting">Xin chào, ${name}!</h2>
+    <p>Tên hoạt động hiển thị với đội ngũ NTDX EXPRESS.</p>
+    <div class="name-tools">
+      <input id="activityNameInput" maxlength="40" value="${name}" aria-label="Tên hoạt động mới" placeholder="Nhập tên hoạt động">
+      <button id="saveActivityName" class="primary" type="button">Lưu tên</button>
+    </div>
+    <div id="nameMessage" class="name-msg" aria-live="polite">Tên này sẽ hiển thị trên Dashboard và trong hệ thống khi được cập nhật.</div>
+  </section>
+  <div class="stats">
+    <article class="stat"><div class="statlabel">ĐƠN ĐƯỢC GIAO</div><div class="value" id="shipperAssignedCount">—</div><div class="note">Tổng đơn được phân công cho bạn</div></article>
+    <article class="stat"><div class="statlabel">ĐANG GIAO</div><div class="value" id="shipperInProgressCount">—</div><div class="note">Đã lấy hàng hoặc đang giao</div></article>
+    <article class="stat"><div class="statlabel">ĐÃ HOÀN THÀNH</div><div class="value" id="shipperCompletedCount">—</div><div class="note">Đã giao thành công</div></article>
+    <article class="stat"><div class="statlabel">TÀI KHOẢN</div><div class="value" style="font-size:20px">Hoạt động</div><div class="note">Đã xác thực</div></article>
+  </div>
+  <section class="panel">
+    <div class="panelhead"><h3>Đơn hàng gần đây</h3><button class="refresh" id="shipperOverviewRefresh" type="button">↻ Làm mới</button></div>
+    <div class="tablewrap">
+      <table style="min-width:650px">
+        <thead><tr><th>MÃ ĐƠN</th><th>KHÁCH HÀNG</th><th>SẢN PHẨM</th><th>TRẠNG THÁI</th></tr></thead>
+        <tbody id="shipperRecentRows"><tr><td colspan="4" class="empty">Đang tải dữ liệu…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <div class="notice" id="shipperOverviewNotice">Đang tải dữ liệu đơn hàng từ Supabase…</div>`;
+
+  $("saveActivityName").addEventListener("click", saveShipperActivityName);
+  $("shipperOverviewRefresh").addEventListener("click", loadShipperOverview);
+  loadShipperOverview();
+}
+
+async function loadShipperOverview() {
+  const rows = $("shipperRecentRows");
+  if (!rows || !currentProfile?.id) return;
+
+  rows.innerHTML = '<tr><td colspan="4" class="empty">Đang tải dữ liệu…</td></tr>';
+
+  try {
+    // Use the same orders query already used by the Shipper orders page.
+    const orders = await fetchOrders();
+    const mine = orders.filter(order => order.assigned_to === currentProfile.id);
+
+    const inProgress = mine.filter(order =>
+      ["Đã lấy hàng", "Đang giao"].includes(order.status)
+    );
+    const completed = mine.filter(order => order.status === "Đã giao");
+
+    $("shipperAssignedCount").textContent = mine.length;
+    $("shipperInProgressCount").textContent = inProgress.length;
+    $("shipperCompletedCount").textContent = completed.length;
+
+    const recent = mine.slice(0, 5);
+    rows.innerHTML = recent.length
+      ? recent.map(order => `<tr>
+          <td><b>${escapeHtml(order.order_code || order.id)}</b></td>
+          <td>${escapeHtml(order.customer_name || "—")}</td>
+          <td>${escapeHtml(order.product || "—")} × ${escapeHtml(order.quantity ?? 1)}</td>
+          <td>${statusBadge(order.status)}</td>
+        </tr>`).join("")
+      : '<tr><td colspan="4" class="empty">Chưa có đơn hàng được phân công.</td></tr>';
+
+    $("shipperOverviewNotice").textContent =
+      `Đã đồng bộ ${mine.length} đơn hàng từ Supabase. Số liệu được lọc theo tài khoản Shipper đang đăng nhập.`;
+  } catch (error) {
+    $("shipperAssignedCount").textContent = "!";
+    $("shipperInProgressCount").textContent = "!";
+    $("shipperCompletedCount").textContent = "!";
+    rows.innerHTML = `<tr><td colspan="4" class="empty">${escapeHtml(error.message || "Không tải được dữ liệu.")}</td></tr>`;
+    $("shipperOverviewNotice").textContent =
+      "Không tải được dữ liệu Tổng quan. Hãy kiểm tra quyền SELECT trên bảng orders và policy RLS cho Shipper.";
+  }
+}
+
+async function saveShipperActivityName() {
+  const input = $("activityNameInput");
+  const button = $("saveActivityName");
+  const message = $("nameMessage");
+  const newName = input.value.trim();
+
+  if (newName.length < 2 || newName.length > 40) {
+    message.textContent = "Tên hoạt động phải có từ 2 đến 40 ký tự.";
+    message.style.color = "#b42318";
+    return;
+  }
+  if (!currentProfile?.id || currentProfile.role !== "shipper") {
+    message.textContent = "Không xác định được tài khoản Shipper hiện tại.";
+    message.style.color = "#b42318";
+    return;
+  }
+  if (UPDATE_SHIPPER_NAME_URL.includes("REPLACE_WITH_UPDATE_NAME_FUNCTION_SLUG")) {
+    message.textContent = "Chưa cấu hình URL của Edge Function đổi tên. Hãy cập nhật URL sau khi deploy function.";
+    message.style.color = "#b42318";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Đang lưu…";
+  message.textContent = "Đang cập nhật tên hoạt động…";
+  message.style.color = "var(--muted)";
+
+  try {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session?.access_token) throw new Error("Phiên đăng nhập hết hạn. Hãy đăng nhập lại.");
+
+    const response = await fetch(UPDATE_SHIPPER_NAME_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_ANON_KEY,
+        "Authorization": `Bearer ${session.access_token}`
+      },
+      body: JSON.stringify({ display_name: newName })
+    });
+
+    const raw = await response.text();
+    let result;
+    try { result = JSON.parse(raw); }
+    catch { throw new Error(`API đổi tên trả về HTTP ${response.status}: ${raw.slice(0, 160) || "Không có phản hồi"}`); }
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || "Không thể cập nhật tên hoạt động.");
+    }
+
+    currentProfile.full_name = result.user?.full_name || newName;
+    $("shipperGreeting").textContent = `Xin chào, ${currentProfile.full_name}!`;
+    $("userPill").textContent = `SHIPPER · ${currentProfile.full_name}`;
+    input.value = currentProfile.full_name;
+    message.textContent = "Đã cập nhật tên hoạt động thành công.";
+    message.style.color = "#16834a";
+  } catch (error) {
+    message.textContent = error.message || "Có lỗi khi cập nhật tên.";
+    message.style.color = "#b42318";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Lưu tên";
+  }
+}
+
+async function loginAdmin(email,password) {
+  const {data,error}=await sb.auth.signInWithPassword({email,password}); if(error) throw error;
+  const {data:p,error:pe}=await sb.from("profiles").select("id,full_name,role,is_active").eq("id",data.user.id).single();
+  if(pe) throw pe;
+  if(p.role!=="admin") throw new Error("Tài khoản này không có quyền quản trị.");
+  if(p.is_active===false) throw new Error("Tài khoản quản trị đang bị khóa.");
+  currentProfile={...p,role:"admin"};
+  $("sideLabel").textContent="MENU QUẢN TRỊ";
+  renderNav([{id:"overview",label:"▦ Tổng quan"},{id:"shippers",label:"♧ Quản lý shipper"},{id:"orders",label:"▤ Quản lý đơn hàng"},{id:"cancellation-requests",label:"⚑ Yêu cầu hủy"},{id:"cancelled",label:"▧ Đơn đã hủy"},{id:"history",label:"◷ Lịch sử giao hàng"},{id:"archive",label:"▣ Đơn hàng lưu trữ"}]);
+  showApp(p.full_name||"Admin","admin"); startOrderNotifications(); renderAdminPage("overview");
+}
+async function loginShipper(email,password) {
+  const response=await fetch(SHIPPER_LOGIN_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY},body:JSON.stringify({email,password})});
+  const raw=await response.text(); let result;
+  try{result=JSON.parse(raw)}catch{throw new Error(`Shipper API HTTP ${response.status}: ${raw.slice(0,180)||"Không có phản hồi"}`)}
+  if(!response.ok||!result.success) throw new Error(result.message||`Đăng nhập Shipper thất bại (HTTP ${response.status}).`);
+  if(result.user?.must_change_password) {
+    showMessage($("loginMsg"),"Tài khoản cần đổi mật khẩu trước khi tiếp tục. Hãy hoàn tất đổi mật khẩu rồi đăng nhập lại.","info");
+    return;
+  }
+  if(!result.session?.access_token||!result.session?.refresh_token) throw new Error("API đăng nhập không trả về đủ Access Token và Refresh Token.");
+  const {data:sessionData,error:sessionError}=await sb.auth.setSession({access_token:result.session.access_token,refresh_token:result.session.refresh_token});
+  if(sessionError) throw sessionError;
+  const {data:{user},error:userError}=await sb.auth.getUser();
+  if(userError||!user) throw new Error("Không xác minh được phiên Shipper.");
+  const {data:p,error:profileError}=await sb.from("profiles").select("id,full_name,role,is_active,must_change_password").eq("id",user.id).single();
+  if(profileError) throw profileError;
+  if(p.role!=="shipper") throw new Error("Tài khoản không có quyền Shipper.");
+  if(p.is_active===false) throw new Error("Tài khoản Shipper đang bị khóa.");
+  if(p.must_change_password===true) throw new Error("Tài khoản vẫn yêu cầu đổi mật khẩu.");
+  currentProfile={...p,role:"shipper"};
+  $("sideLabel").textContent="MENU SHIPPER";
+  renderNav([{id:"overview",label:"▦ Tổng quan"},{id:"orders",label:"▤ Đơn hàng của tôi"},{id:"history",label:"◷ Lịch sử giao hàng"}]);
+  showApp(p.full_name||"Shipper","shipper"); startOrderNotifications(); renderShipperPage("overview");
+}
+initializeCustomerTracking();
+
+$("loginForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button=$("loginBtn"); button.disabled=true; button.textContent="Đang đăng nhập…"; $("loginMsg").className="msg";
+  try {
+    const role=$("role").value,email=$("email").value.trim(),password=$("password").value;
+    if(role==="shipper") await loginShipper(email,password); else await loginAdmin(email,password);
+  } catch(error) { showMessage($("loginMsg"),error.message||"Đăng nhập thất bại.","error"); }
+  finally { button.disabled=false; button.textContent="Đăng nhập"; }
+});
+$("notifyBtn").addEventListener("click", () => {
+  const panel = $("notifyPanel");
+  const open = panel.classList.toggle("hidden") === false;
+  $("notifyBtn").setAttribute("aria-expanded", String(open));
+});
+$("markNotificationsRead").addEventListener("click", () => {
+  notifications = notifications.map(item => ({...item,read:true}));
+  renderNotifications();
+});
+document.addEventListener("click", event => {
+  const wrap = document.querySelector(".notify-wrap");
+  if (wrap && !wrap.contains(event.target)) {
+    $("notifyPanel").classList.add("hidden");
+    $("notifyBtn").setAttribute("aria-expanded", "false");
+  }
+});
+$("logoutBtn").addEventListener("click",async()=>{
+  stopOrderNotifications();
+  await sb.auth.signOut(); currentProfile=null; notifications=[]; renderNotifications(); showLogin();
+});
+</script>
+</body>
+</html>
